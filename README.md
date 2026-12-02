@@ -2,9 +2,9 @@
 
 **English** · [Português](#português) · [Español](#español)
 
-An addon for **World of Warcraft (Retail and WoW: Forever)** for **Portuguese (ptBR) and Spanish (esES, esMX)** players: keep the game in your language, but see the **original English names** of places (and, optionally, NPCs and items) everywhere in the interface.
+An addon for **World of Warcraft — Retail and WoW: Forever** — for **Portuguese (ptBR)** and **Spanish (esES, esMX)** players: keep the game in your language, but see the **original English names** of places (and, optionally, NPCs and items) everywhere in the interface.
 
-Made for veterans who played before the localization existed and still think of *Stormwind*, *Ironforge* and *Elwynn Forest*, not *Ventobravo*/*Ventormenta*, *Altaforja*/*Forjaz* and *Floresta*/*Bosque de Elwynn*.
+Made for veterans who played before the localization existed and still think of *Stormwind*, *Ironforge* and *Elwynn Forest*, not *Ventobravo / Ventormenta*, *Altaforja / Forjaz* or *Floresta / Bosque de Elwynn*.
 
 > Leve esta carta ao ferreiro em Vila d'Ouro, na Floresta de Elwynn, e depois siga para Ventobravo.
 >
@@ -13,23 +13,35 @@ Made for veterans who played before the localization existed and still think of 
 > Leve esta carta ao ferreiro em Goldshire, na Elwynn Forest, e depois siga para Stormwind.
 
 ### Where it works
+
 - Quest text, objectives and rewards, NPC dialogue (gossip) and Talking Heads
 - Maps: world map titles and hover labels, minimap, zone text, flight map
 - Tooltips, NPC speech and system messages in chat ("You discovered Raven Hill")
 - Questie tracker (Forever) and other addons' text (e.g. EllesmereUI) via the comprehensive mode
-- **Optional:** NPC names ("Magistrado Salomão" → "Magistrate Solomon") and item names ("Escamas Cristalizadas" → "Crystalized Scales"), handy for searching international sites like Wowhead. On Retail these cover classic-era content.
+- **Optional:** NPC names and item names in English, handy for searching international sites like Wowhead
 
-Player chat is never changed.
+Player chat is never changed. The addon detects your game language and loads only that language's data.
 
 ### Limitations
+
 - **Names floating above NPCs' heads** are drawn by the game engine, and no API lets an addon change that text.
-- **Voiced audio** (including voice addons like Spoken) keeps the Portuguese names.
+- **Voiced audio** (including voice addons like Spoken) keeps the translated names.
 - **Names painted into the map artwork** are part of the image and cannot be changed.
 
 ### Usage
-Type `/azo` to open the options window (also under Options → AddOns). Everything is included: over 7,800 place names, 8,200 NPC names and 16,000 item names. No setup needed.
+
+Type `/azo` to open the options window (also under Options → AddOns). Everything is included, no setup needed:
+
+| | Forever | Retail |
+|---|---|---|
+| Place names | ~7,300 | ~7,300 |
+| NPC names (optional) | ~8,000 | ~10,400 |
+| Item names (optional) | ~17,000 | ~137,000 |
+
+On Retail, NPC and item names come in the **Azeroth Original - Retail Data** module (included in the download), loaded only when you turn those options on.
 
 ### Support
+
 Made by **Party de Dois**: [PayPal](https://paypal.me/partydedois) · [Twitch](https://www.twitch.tv/partydedois) · [TikTok](https://www.tiktok.com/@partydedois)
 
 License: GPLv3. World of Warcraft is a trademark of Blizzard Entertainment; this project is not affiliated with Blizzard.
@@ -38,7 +50,7 @@ License: GPLv3. World of Warcraft is a trademark of Blizzard Entertainment; this
 
 ## Português
 
-Addon para **World of Warcraft (Retail e WoW: Forever)** que mantém o jogo em **português (ptBR)** (também funciona em espanhol), mas mostra os **nomes de lugares originais em inglês** nos textos de missões e diálogos.
+Addon para **World of Warcraft — Retail e WoW: Forever** — que mantém o jogo em **português (ptBR)**, mas mostra os **nomes originais em inglês** dos lugares (e, se você quiser, dos NPCs e itens).
 
 Feito para quem joga desde antes da tradução e se acostumou com *Stormwind*, *Ironforge* e *Elwynn Forest*.
 
@@ -48,67 +60,60 @@ Feito para quem joga desde antes da tradução e se acostumou com *Stormwind*, *
 >
 > Leve esta carta ao ferreiro em Goldshire, na Elwynn Forest, e depois siga para Stormwind.
 
-## Onde ele atua
+### Onde ele atua
 
 - Texto de missões: descrição, objetivos, progresso e recompensa (janela do NPC e diário de missões)
-- Diálogos de NPC (gossip): fala inicial e opções
-- Talking Head (o quadro com o rosto do NPC)
-- Falas de NPC no chat: diz, grita, sussurra, emotes de chefe
-- Mapas: minimapa, aviso ao entrar numa zona, mapa-múndi e mapa de voo
+- Diálogos de NPC (gossip) e Talking Head
+- Chat: falas de NPC e mensagens do sistema ("Você descobriu Raven Hill")
+- Mapas: mapa-múndi, minimapa, aviso ao entrar numa zona e mapa de voo
 - Tooltips: pinos do mapa, pontos de voo, pedra de regresso etc.
-- Rastreador do **Questie** (Forever): cabeçalhos de zona e objetivos
-- **Nomes de NPCs** (opcional, `/azo npcs on`): "Magistrado Salomão" → "Magistrate Solomon", também nas tooltips, objetivos e no chat
-- **Nomes de itens** (opcional, `/azo itens on`): "Escamas Cristalizadas" → "Crystalized Scales". Útil para pesquisar em sites internacionais como o Wowhead. No Retail, NPCs e itens cobrem o conteúdo clássico (os dados vêm da base do Forever)
+- Rastreador do **Questie** (Forever) e textos de outros addons, como o EllesmereUI (modo abrangente)
+- **Nomes de NPCs** (opcional): "Magistrado Salomão" → "Magistrate Solomon"
+- **Nomes de itens** (opcional): "Escamas Cristalizadas" → "Crystalized Scales". Útil para pesquisar em sites internacionais como o Wowhead
 
-Não altera o chat de jogadores, por escolha.
+O chat de jogadores nunca é alterado.
 
 ### Limitações (o que nenhum addon consegue mudar)
 
-- **Nomes flutuando sobre a cabeça dos NPCs e jogadores**: são desenhados direto pelo motor do jogo no mundo 3D, não pela interface. A Blizzard não oferece nenhuma API que permita a um addon alterar esse texto (só a fonte). Alternativa: desligue os nomes do jogo e use nameplates de NPCs amigáveis de um addon (ex.: EllesmereUI); essas o Azeroth Original consegue trocar, fora de masmorras e raides.
-- **Áudio dublado** (falas dos NPCs e de addons de voz como o Spoken): o áudio é gravado, então o NPC continua falando o nome em português.
-- **Textos "lacrados" pelo jogo**: em algumas situações o motor entrega certos textos aos addons de forma protegida (secret values); esses são ignorados por segurança.
-- **Nomes pintados na arte do mapa** (ex.: "BOCA DA MATA", "MORRO DA SENTINELA" no mapa de zona): fazem parte da imagem do mapa, que o jogo carrega só no idioma instalado. Nenhum addon consegue trocá-los. Os nomes que são texto (títulos, rótulos ao passar o mouse, legendas e tooltips) são trocados normalmente. `/azo mapa` lista quais nomes do mapa aberto são texto.
+- **Nomes flutuando sobre a cabeça dos NPCs e jogadores**: são desenhados pelo motor do jogo no mundo 3D, não pela interface. Não existe API que permita a um addon alterar esse texto. Alternativa: desligue os nomes do jogo e use nameplates de NPCs amigáveis de um addon (ex.: EllesmereUI); essas o Azeroth Original consegue trocar, fora de masmorras e raides.
+- **Áudio dublado** (falas dos NPCs e de addons de voz como o Spoken): o áudio é gravado, então o NPC continua falando o nome traduzido.
+- **Textos "lacrados" pelo jogo**: em algumas situações o motor entrega certos textos aos addons de forma protegida; esses são ignorados por segurança.
+- **Nomes pintados na arte do mapa** (ex.: "BOCA DA MATA" no mapa de zona): fazem parte da imagem. Os nomes que são texto (títulos, rótulos ao passar o mouse, legendas e tooltips) são trocados normalmente.
 
-## Instalação
+### Instalação
 
-1. Baixe o repositório (botão **Code → Download ZIP**) ou a release mais recente.
-2. Copie a pasta `AzerothOriginal` para `World of Warcraft\_retail_\Interface\AddOns\` (Retail) ou `World of Warcraft\_forever_\Interface\AddOns\` (Forever). A pasta precisa se chamar exatamente `AzerothOriginal`.
-3. Entre no jogo e digite `/azo` para abrir as opções.
+Pelo app do CurseForge, ou baixando a versão mais recente e copiando as pastas `AzerothOriginal` e `AzerothOriginal_Retail` para `World of Warcraft\_retail_\Interface\AddOns\` (Retail) ou `World of Warcraft\_forever_\Interface\AddOns\` (Forever). Tudo já vem pronto: não é preciso instalar nem rodar mais nada.
 
-Tudo já vem pronto: os mais de 7.800 nomes de lugares, 8.200 de NPCs e 16.000 de itens estão incluídos no addon. Não é preciso instalar nem rodar mais nada.
+| | Forever | Retail |
+|---|---|---|
+| Nomes de lugares | ~7.300 | ~7.300 |
+| Nomes de NPCs (opcional) | ~8.500 | ~10.800 |
+| Nomes de itens (opcional) | ~16.700 | ~137.000 |
 
-### Opções
+### Opções e comandos
 
-Digite `/azo` para abrir a janela de opções (também em **Opções → AddOns → Azeroth Original**): liga/desliga por área (missões, mapas, tooltips, chat, rastreador), nomes de NPCs, status da integração com o Questie e uma caixa para testar frases.
-
-### Comandos
+Digite `/azo` para abrir a janela de opções (também em **Opções → AddOns → Azeroth Original**): liga/desliga por área, nomes de NPCs e de itens, status e uma caixa para testar frases.
 
 | Comando | O que faz |
 |---|---|
 | `/azo` | Abre a janela de opções |
 | `/azo status` | Status no chat |
-| `/nomes on` / `/nomes off` | Liga / desliga |
-| `/nomes teste <texto>` | Mostra como um texto ficaria |
-| `/azo npcs on` / `/azo npcs off` | Liga / desliga a troca dos **nomes de NPCs** (desligada por padrão) |
-| `/azo itens on` / `/azo itens off` | Liga / desliga a troca dos **nomes de itens** (desligada por padrão) |
-| `/azo mapa` | Com o mapa aberto, lista os textos do mapa (para diagnóstico) |
+| `/azo on` / `/azo off` | Liga / desliga o addon |
+| `/azo npcs on` / `/azo npcs off` | Liga / desliga os nomes de NPCs (desligado por padrão) |
+| `/azo itens on` / `/azo itens off` | Liga / desliga os nomes de itens (desligado por padrão) |
+| `/azo teste <texto>` | Mostra como um texto ficaria |
+| `/azo mapa` | Com o mapa aberto, lista os textos do mapa (diagnóstico) |
 | `/azo add` | Com o mouse sobre um texto que não foi trocado, passa a revisar aquele quadro (útil para outros addons) |
-| `/azo quadros` | Lista os quadros adicionados com `/azo add` |
 
-## Como funciona
+### Como funciona
 
-O `Data.lua` tem cerca de 7.500 pares *nome em português → nome original*, gerados a partir das tabelas do próprio jogo (`AreaTable`, `Map`, `UiMap`), cruzando a versão enUS com a ptBR pelo ID. O addon procura esses nomes no texto exibido (do mais longo para o mais curto, respeitando limites de palavra, códigos de cor e links) e troca pelo original.
+Os nomes vêm das tabelas do próprio jogo (zonas, itens e criaturas, cruzando inglês e o seu idioma pelo ID) e dos projetos [Questie](https://github.com/Questie/Questie) e [QuestieDB](https://github.com/Questie/QuestieDB). O addon procura esses nomes no texto exibido, do mais longo para o mais curto, respeitando palavras, cores e links, e troca pelo original. Algumas regras de língua evitam resultados estranhos: "as Terras Agrestes" vira "as Hinterlands" (sem "The"), e palavras comuns que também são nome de lugar ("Inferno", "Refúgio") não são trocadas.
 
-Regras extras:
-- Se o original começa com "The" e já existe um artigo antes no português ("as Terras Agrestes"), o "The" é removido ("as Hinterlands").
-- Nomes em português com artigo ("A Vila de Brisabela") também são encontrados sem ele ("na Vila de Brisabela").
-- Palavras comuns que também são nome de subzona (Inferno, Refúgio, Continente…) ficam bloqueadas em `Config.lua`.
-
-## Contribuindo
+### Contribuindo
 
 Achou um nome trocado errado, um nome faltando ou uma janela que não é traduzida? Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Apoie o projeto
+### Apoie o projeto
 
 O Azeroth Original é feito pelo **Party de Dois**, um casal que joga e faz lives. Se o addon deixou suas jornadas mais com cara de 2005 e você quiser ajudar a mantê-lo atualizado a cada patch:
 
@@ -118,15 +123,15 @@ O Azeroth Original é feito pelo **Party de Dois**, um casal que joga e faz live
 
 Reportar bugs ou nomes errados nas *issues* ajuda tanto quanto!
 
-## Licença
+### Licença
 
-[GPLv3](LICENSE), a mesma licença do Questie e do QuestieDB, de onde vêm os dados de NPCs e de zonas do rastreador. World of Warcraft e os nomes do jogo são marcas da Blizzard Entertainment. Este projeto não é afiliado à Blizzard.
+[GPLv3](LICENSE), a mesma licença do Questie e do QuestieDB. World of Warcraft e os nomes do jogo são marcas da Blizzard Entertainment. Este projeto não é afiliado à Blizzard.
 
 ---
 
 ## Español
 
-Addon para **World of Warcraft (Retail y WoW: Forever)** que mantiene el juego en **español (esES y esMX)**, pero muestra los **nombres originales en inglés** de los lugares (y, opcionalmente, de los PNJ y objetos).
+Addon para **World of Warcraft — Retail y WoW: Forever** — que mantiene el juego en **español (esES y esMX)**, pero muestra los **nombres originales en inglés** de los lugares (y, si quieres, de los PNJ y objetos).
 
 > Lleva esta carta al herrero de la Ciudad de Ventormenta, en el Bosque de Elwynn, y luego ve a Forjaz.
 >
@@ -134,10 +139,13 @@ Addon para **World of Warcraft (Retail y WoW: Forever)** que mantiene el juego e
 >
 > Lleva esta carta al herrero de la Stormwind City, en el Elwynn Forest, y luego ve a Ironforge.
 
-- Funciona en misiones, diálogos, mapas, tooltips, chat (PNJ y sistema), el rastreador de Questie y textos de otros addons (modo amplio).
+- Funciona en misiones, diálogos, mapas, tooltips, chat (PNJ y mensajes del sistema), el rastreador de Questie y textos de otros addons (modo amplio).
 - **Opcional:** nombres de PNJ y de objetos en inglés, útil para buscar en webs internacionales como Wowhead.
+- Los nombres de España (esES) y de Latinoamérica (esMX) se tratan por separado, porque las traducciones son distintas.
 - El chat de los jugadores nunca se modifica.
 - Escribe `/azo` para abrir la ventana de opciones (en español).
-- Limitaciones: los nombres sobre la cabeza de los PNJ los dibuja el motor del juego (no hay API para cambiarlos), el audio doblado mantiene los nombres en español y los nombres pintados en el arte del mapa forman parte de la imagen.
+- Limitaciones: los nombres sobre la cabeza de los PNJ los dibuja el motor del juego (no hay API para cambiarlos), el audio doblado mantiene los nombres traducidos y los nombres pintados en el arte del mapa forman parte de la imagen.
 
 ¿Encontraste un nombre mal cambiado? Abre una *issue* en GitHub con la frase original y cómo quedó (`/azo teste <frase>`).
+
+Hecho por **Party de Dois**: [PayPal](https://paypal.me/partydedois) · [Twitch](https://www.twitch.tv/partydedois) · [TikTok](https://www.tiktok.com/@partydedois)
