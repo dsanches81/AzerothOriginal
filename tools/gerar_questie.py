@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Gera o DataQuestie.lua do Azeroth Original, tirado dos projetos Questie e
-QuestieDB (que já mantêm o WoW: Forever em inglês e pt-BR):
+Gera o DataQuestie_<idioma>.lua do Azeroth Original, tirado dos projetos Questie
+e QuestieDB (que já mantêm o WoW: Forever em inglês e em vários idiomas):
 
   ns.zonasQuestie  nomes de zona/categoria como o Questie mostra no rastreador
                    ("Sítio de Escavação: Pantanal" -> "Excavation Site: Wetlands")
@@ -9,7 +9,9 @@ QuestieDB (que já mantêm o WoW: Forever em inglês e pt-BR):
   ns.itens         nomes de itens pt-BR -> inglês, cruzados pelo ID do item
 
 Uso:
-    python gerar_questie.py                                        # baixa do GitHub
+    python gerar_questie.py                                        # ptBR, baixa do GitHub
+    python gerar_questie.py --locale esES                          # espanhol (Espanha)
+    python gerar_questie.py --locale esMX                          # espanhol (América Latina)
     python gerar_questie.py --questie <pasta> --questiedb <pasta>  # clones locais
 
 Só usa a biblioteca padrão do Python.
@@ -18,7 +20,7 @@ import argparse, collections, os, re, sys, urllib.request
 
 RAW_QUESTIEDB = "https://raw.githubusercontent.com/Questie/QuestieDB/master/"
 RAW_QUESTIE = "https://raw.githubusercontent.com/Questie/Questie/master/"
-SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DataQuestie.lua")
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # Arquivos em inglês na ordem em que o QuestieDB os aplica (o último vence)
 NPCS_EN = [
@@ -28,10 +30,8 @@ NPCS_EN = [
     "src/corrections/Forever/traces/foreverNpcTraces.lua",
     "src/corrections/Forever/foreverNPCFixes.lua",
 ]
-NPCS_PT = [
-    "l10n/Forever/lookupNpcs/ptBR.lua",
-    "l10n/Forever/traces/lookupNpcs/ptBR.lua",
-]
+def npcs_loc(loc):
+    return [f"l10n/Forever/lookupNpcs/{loc}.lua", f"l10n/Forever/traces/lookupNpcs/{loc}.lua"]
 ITENS_EN = [
     "data/Forever/foreverItemDB.lua",
     "src/corrections/Forever/legacy/classicItemFixes.lua",
@@ -39,10 +39,8 @@ ITENS_EN = [
     "src/corrections/Forever/traces/foreverItemTraces.lua",
     "src/corrections/Forever/foreverItemFixes.lua",
 ]
-ITENS_PT = [
-    "l10n/Forever/lookupItems/ptBR.lua",
-    "l10n/Forever/traces/lookupItems/ptBR.lua",
-]
+def itens_loc(loc):
+    return [f"l10n/Forever/lookupItems/{loc}.lua", f"l10n/Forever/traces/lookupItems/{loc}.lua"]
 ZONAS_QUESTIE = [
     "Localization/Translations/Zones/" + n + ".lua" for n in (
         "EasternKingdoms", "Kalimdor", "ZephrasIsle", "Dungeons", "Raids",
@@ -58,7 +56,8 @@ RE_BLOCO = re.compile(r"^\s*\[(\d+)\] = \{")                                 # i
 RE_NOME = re.compile(r"\[(?:npcKeys|itemKeys)\.name\] = \"((?:[^\"\\]|\\.)*)\"")
 RE_PT = re.compile(r"^\[(\d+)\] = \{?\"((?:[^\"\\]|\\.)*)\"")               # [id] = {"Nome"... ou [id] = "Nome"
 RE_CHAVE = re.compile(r'^\s*\["((?:[^"\\]|\\.)+)"\] = \{\s*$')
-RE_PTBR = re.compile(r'^\s*\["ptBR"\] = "((?:[^"\\]|\\.)*)"')
+def re_loc(loc):
+    return re.compile(r'^\s*\["' + loc + r'"\] = "((?:[^"\\]|\\.)*)"')
 
 
 def ler(caminho, pasta, raw):
@@ -113,8 +112,9 @@ def nomes_pt(pasta, arquivos):
     return nomes
 
 
-def zonas_questie(pasta):
+def zonas_questie(pasta, loc):
     zonas = {}
+    re_trad = re_loc(loc)
     for arq in ZONAS_QUESTIE:
         chave = None
         for linha in ler(arq, pasta, RAW_QUESTIE).splitlines():
@@ -122,7 +122,7 @@ def zonas_questie(pasta):
             if m:
                 chave = unescape(m.group(1))
                 continue
-            m = RE_PTBR.match(linha)
+            m = re_trad.match(linha)
             if m and chave:
                 pt = unescape(m.group(1))
                 if pt and pt != chave and pt[0].isupper():
@@ -188,24 +188,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questiedb", help="pasta de um clone local do QuestieDB")
     ap.add_argument("--questie", help="pasta de um clone local do Questie")
-    ap.add_argument("--saida", default=SAIDA)
+    ap.add_argument("--locale", default="ptBR", help="idioma: ptBR, esES, esMX (padrão ptBR)")
+    ap.add_argument("--saida", help="arquivo de saída (padrão: DataQuestie_<locale>.lua na raiz do addon)")
     args = ap.parse_args()
+    loc = args.locale
+    saida = args.saida or os.path.join(RAIZ, f"DataQuestie_{loc}.lua")
 
-    zonas = zonas_questie(args.questie)
-    npcs, npcsIguais, ambN = cruzar(nomes_ingles(args.questiedb, NPCS_EN), nomes_pt(args.questiedb, NPCS_PT), "NPCs")
-    itens, itensIguais, ambI = cruzar(nomes_ingles(args.questiedb, ITENS_EN), nomes_pt(args.questiedb, ITENS_PT), "itens")
+    zonas = zonas_questie(args.questie, loc)
+    npcs, npcsIguais, ambN = cruzar(nomes_ingles(args.questiedb, NPCS_EN), nomes_pt(args.questiedb, npcs_loc(loc)), "NPCs")
+    itens, itensIguais, ambI = cruzar(nomes_ingles(args.questiedb, ITENS_EN), nomes_pt(args.questiedb, itens_loc(loc)), "itens")
 
-    with open(args.saida, "w", encoding="utf-8", newline="\n") as f:
-        f.write("-- ARQUIVO GERADO por tools/gerar_questie.py a partir do Questie/QuestieDB. Não edite; use Config.lua.\n")
-        f.write("local _, ns = ...\n")
+    with open(saida, "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"-- ARQUIVO GERADO por tools/gerar_questie.py ({loc}) a partir do Questie/QuestieDB. Não edite; use Config.lua.\n")
+        f.write(f"local _, ns = ...\nif GetLocale() ~= {lua_str(loc)} then return end\n")
         escrever_mapa(f, "zonasQuestie", zonas)
         escrever_mapa(f, "npcs", npcs)
         escrever_lista(f, "npcsIguais", npcsIguais)
         escrever_mapa(f, "itens", itens)
         escrever_lista(f, "itensIguais", itensIguais)
 
-    print(f"OK: {len(zonas)} zonas do Questie, {len(npcs)} NPCs e {len(itens)} itens gravados em "
-          f"{os.path.normpath(args.saida)} ({ambN + ambI} nomes com mais de um original; escolhido o primeiro)")
+    print(f"OK ({loc}): {len(zonas)} zonas do Questie, {len(npcs)} NPCs e {len(itens)} itens gravados em "
+          f"{os.path.normpath(saida)} ({ambN + ambI} nomes com mais de um original; escolhido o primeiro)")
 
 
 if __name__ == "__main__":

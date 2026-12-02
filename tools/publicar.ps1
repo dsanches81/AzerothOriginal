@@ -12,27 +12,31 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
-function Git {
+# Caminho do git.exe de verdade (não pode chamar "git" direto aqui dentro:
+# o PowerShell não diferencia maiúsculas e chamaria a própria função).
+$GitExe = (Get-Command git -CommandType Application | Select-Object -First 1).Source
+
+function Invoke-Git {
     Write-Host ("> git " + ($args -join " ")) -ForegroundColor Cyan
-    & git @args
+    & $GitExe @args
     if ($LASTEXITCODE -ne 0) { throw ("falhou: git " + ($args -join " ")) }
 }
 
 # 1) sempre puxa antes (traz o que foi feito pelo site, como os merges do Dependabot)
-Git pull --rebase --autostash
+Invoke-Git pull --rebase --autostash
 
 # 2) commit, se houver mudanças
-& git add -A
-& git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { Git commit -m $Mensagem } else { Write-Host "Nada novo para commitar." }
+& $GitExe add -A
+& $GitExe diff --cached --quiet
+if ($LASTEXITCODE -ne 0) { Invoke-Git commit -m $Mensagem } else { Write-Host "Nada novo para commitar." }
 
 # 3) envia
-Git push
+Invoke-Git push
 
 # 4) opcional: publica a versão (o GitHub empacota e envia ao CurseForge sozinho)
 if ($Versao) {
     $tag = "v" + $Versao.TrimStart("v")
-    Git tag $tag
-    Git push origin $tag
+    Invoke-Git tag $tag
+    Invoke-Git push origin $tag
     Write-Host "Versão $tag enviada. Acompanhe na aba Actions do GitHub." -ForegroundColor Green
 }

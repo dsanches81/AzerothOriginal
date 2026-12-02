@@ -1,5 +1,9 @@
 package-as: AzerothOriginal
 
+# o módulo de dados do Retail vira uma pasta própria dentro do pacote
+move-folders:
+  AzerothOriginal/AzerothOriginal_Retail: AzerothOriginal_Retail
+
 manual-changelog:
   filename: CHANGELOG.md
   markup-type: markdown

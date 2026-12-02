@@ -1,5 +1,6 @@
--- ARQUIVO GERADO por tools/gerar_dados.py. Não edite; use Config.lua.
+-- ARQUIVO GERADO por tools/gerar_dados.py (ptBR). Não edite; use Config.lua.
 local _, ns = ...
+if GetLocale() ~= "ptBR" then return end
 ns.data = {
     ["A Amarra"] = "The Clutch",
     ["A Antiga Guarnição"] = "The Old Barracks",

@@ -37,8 +37,14 @@ local function emCaixaAlta(text)
     return find(text, "[A-Z]") ~= nil
 end
 
+-- Todos os nomes originais em inglês que o addon pode escrever. Um nome desses
+-- nunca é tratado como nome traduzido ("Loh'ro" -> "Loro" e "Loro" -> "Parrot"
+-- encadeariam), para a troca ser sempre estável.
+local originais = {}
+
 local function add(pt, en, npc)
     if ns.ignorar and ns.ignorar[pt] then return end
+    if originais[pt] then return end
     if type(pt) ~= "string" or type(en) ~= "string" or pt == en or pt == "" then return end
     if en == pt .. " City" then return end   -- "Dalaran" continua "Dalaran", não "Dalaran City"
     if not isLetter(byte(pt, 1)) then return end
@@ -66,15 +72,47 @@ local function addIdentidade(nome, merged)
     list[#list + 1] = { pt = nome, en = nome, len = #nome, ident = true }
 end
 
-local ARTIGOS = { O = true, A = true, Os = true, As = true }
+local ARTIGOS = ns.ARTIGOS or {}   -- definidos por idioma no Config.lua
+
+-- Módulo AzerothOriginal_Retail (LoadOnDemand): itens, NPCs e lugares do Retail.
+-- Só é carregado no Retail e só quando NPCs ou itens estão ligados.
+local function dadosRetail()
+    if not ns.RETAIL then return nil end
+    local db = AzerothOriginalDB or {}
+    if not (db.npcs or db.itens) then return AzerothOriginalRetailData end
+    if not AzerothOriginalRetailData then
+        local carregar = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+        if carregar then pcall(carregar, "AzerothOriginal_Retail") end
+    end
+    return AzerothOriginalRetailData
+end
 
 local function buildIndex()
     wipe(index); total = 0
+    wipe(originais)
+    local function marcar(t)
+        for _, en in pairs(t or {}) do
+            if type(en) == "string" then
+                originais[en] = true
+                if en:sub(1, 4) == "The " then originais[en:sub(5)] = true end
+            end
+        end
+    end
+    local RD0 = AzerothOriginalRetailData
+    marcar(ns.data); marcar(ns.zonasQuestie); marcar(ns.extra)
+    if AzerothOriginalDB and AzerothOriginalDB.npcs then marcar(ns.npcs); marcar(RD0 and RD0.npcs) end
+    if AzerothOriginalDB and AzerothOriginalDB.itens then marcar(ns.itens); marcar(RD0 and RD0.itens) end
     local merged = {}
     for pt, en in pairs(ns.data or {}) do merged[pt] = en end
     -- nomes do Questie são mais precisos para os cabeçalhos dele
     -- ("Sítio de Escavação: Pantanal" -> "Excavation Site: Wetlands")
     for pt, en in pairs(ns.zonasQuestie or {}) do merged[pt] = en end
+    local RD = dadosRetail()
+    if RD then
+        for pt, en in pairs(RD.lugares or {}) do
+            if not merged[pt] then merged[pt] = en end
+        end
+    end
     -- "A Vila de Brisabela": também casa "na Vila de Brisabela" (sem o artigo)
     local semArtigo = {}
     for pt, en in pairs(merged) do
@@ -105,8 +143,11 @@ local function buildIndex()
         return total - antes
     end
     local db = AzerothOriginalDB or {}
-    totalNpcs = incluir(db.npcs, ns.npcs, ns.npcsIguais)
-    totalItens = incluir(db.itens, ns.itens, ns.itensIguais)
+    -- no Retail, os dados do módulo Retail vêm primeiro; os do Forever completam
+    totalNpcs = incluir(db.npcs, RD and RD.npcs, RD and RD.npcsIguais)
+              + incluir(db.npcs, ns.npcs, ns.npcsIguais)
+    totalItens = incluir(db.itens, RD and RD.itens, RD and RD.itensIguais)
+               + incluir(db.itens, ns.itens, ns.itensIguais)
     local vistos = {}
     for _, en in pairs(extras) do
         if not vistos[en] and not extras[en] then vistos[en] = true; addIdentidade(en, merged) end
@@ -168,9 +209,7 @@ local function skipEscape(text, i, n)
     return i + 2                                         -- |r, |n, |h, ||, etc.
 end
 
-local PREPS = {}
-for w in ("o a os as no na nos nas do da dos das ao aos pelo pela pelos pelas num numa "
-       .. "\195\160 \195\160s"):gmatch("%S+") do PREPS[w] = true end   -- à, às
+local PREPS = ns.PREPS or {}       -- definidas por idioma no Config.lua
 
 -- true se a posição i está no começo do texto ou logo após . ! ? : ou quebra de linha
 local function inicioDeFrase(text, i)
@@ -269,13 +308,16 @@ local function enabled() return AzerothOriginalDB and AzerothOriginalDB.enabled 
 
 -- Áreas que o usuário pode ligar/desligar na janela de opções
 ns.AREAS = {
-    { chave = "missoes",    nome = "Missões e diálogos de NPC" },
-    { chave = "mapas",      nome = "Mapas, minimapa e aviso de zona" },
-    { chave = "tooltips",   nome = "Tooltips" },
-    { chave = "chat",       nome = "Chat: falas de NPC e mensagens do sistema" },
-    { chave = "rastreador", nome = "Rastreador de missões (Questie e outros)" },
-    { chave = "outros",     nome = "Modo abrangente: textos de outros addons (EllesmereUI etc.)" },
+    { chave = "missoes" }, { chave = "mapas" }, { chave = "tooltips" },
+    { chave = "chat" }, { chave = "rastreador" }, { chave = "outros" },
 }
+-- Qual jogo: WoW: Forever (interface 16xxx) ou Retail (12xxxx)
+do
+    local toc = select(4, GetBuildInfo()) or 0
+    ns.FOREVER = toc >= 16000 and toc < 20000
+    ns.RETAIL = toc >= 100000
+end
+
 do  -- versão vem do .toc (o empacotador troca @project-version@ pela tag)
     local get = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
     local v = get and get(ADDON, "Version")
@@ -489,7 +531,7 @@ local function seguro(nome, fn, ...)
     if not ok and not errosVistos[nome] then
         errosVistos[nome] = true
         table.insert(ns.erros, nome .. ": " .. tostring(err))
-        print("|cff33ff99Azeroth Original|r: erro em " .. nome .. ": " .. tostring(err))
+        print("|cff33ff99Azeroth Original|r: " .. format(ns.L.MSG_ERRO, nome, tostring(err)))
     end
 end
 
@@ -686,7 +728,8 @@ ev:SetScript("OnEvent", function(_, event, arg1)
         hookTooltips()
         seguro("modo abrangente", instalarGlobal)
         if total == 0 then
-            print("|cff33ff99Azeroth Original|r: nenhum nome carregado. Rode tools/gerar_dados.py para gerar o Data.lua.")
+            print("|cff33ff99Azeroth Original|r: " .. (ns.SUPORTADO and format(ns.L.MSG_SEM_DADOS, ns.LOCALE)
+                  or format(ns.L.MSG_NAO_SUPORTADO, ns.LOCALE)))
         end
     else
         agendar()
@@ -715,6 +758,7 @@ ns.Status = function()
         linhasQuestie = linhasQuestie,
         erros = ns.erros,
         global = globalAtivo,
+        moduloRetail = AzerothOriginalRetailData ~= nil,
         globalChamadas = globalChamadas,
         globalTrocas = globalTrocas,
     }
@@ -735,9 +779,9 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
     cmd = (cmd or ""):lower()
     local tag = "|cff33ff99Azeroth Original|r: "
     if cmd == "on" then
-        AzerothOriginalDB.enabled = true; print(tag .. "ligado"); agendar()
+        AzerothOriginalDB.enabled = true; print(tag .. ns.L.MSG_LIGADO); agendar()
     elseif cmd == "off" then
-        AzerothOriginalDB.enabled = false; print(tag .. "desligado (reabra a janela para ver o texto original)")
+        AzerothOriginalDB.enabled = false; print(tag .. ns.L.MSG_DESLIGADO)
     elseif cmd == "teste" and rest ~= "" then
         print(tag .. Translate(rest))
     elseif cmd == "npcs" then
@@ -746,8 +790,7 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
         elseif arg == "off" then AzerothOriginalDB.npcs = false
         else AzerothOriginalDB.npcs = not AzerothOriginalDB.npcs end
         buildIndex()
-        print(tag .. "nomes de NPCs " .. (AzerothOriginalDB.npcs and ("ligados (" .. totalNpcs .. " nomes)") or "desligados")
-              .. ". Reabra as janelas ou use /reload para ver em tudo.")
+        print(tag .. format(ns.L.MSG_NPCS, AzerothOriginalDB.npcs and format(ns.L.MSG_LIGADOS_N, totalNpcs) or ns.L.MSG_DESLIGADOS))
         agendar()
     elseif cmd == "diag" then
         print(tag .. "versão " .. ns.VERSAO .. ", modo abrangente " .. (globalAtivo and "ativo" or "INATIVO")
@@ -776,7 +819,7 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
         for _, e in ipairs(ns.erros) do print("  erro: " .. e) end
     elseif cmd == "mapa" then
         if not (WorldMapFrame and WorldMapFrame:IsShown()) then
-            print(tag .. "abra o mapa (M) e use uma macro com /azo mapa, ou digite com o mapa aberto")
+            print(tag .. ns.L.MSG_MAPA_ABRA)
         else
             local vistos, n = {}, 0
             local function lista(fr, d)
@@ -794,16 +837,16 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
                     if c.IsShown and c:IsShown() then lista(c, d + 1) end
                 end
             end
-            print(tag .. "textos no mapa:")
+            print(tag .. ns.L.MSG_MAPA_TEXTOS)
             pcall(lista, WorldMapFrame, 0)
-            if n == 0 then print("  (nenhum texto: os nomes desenhados no mapa fazem parte da imagem)") end
+            if n == 0 then print("  " .. ns.L.MSG_MAPA_VAZIO) end
         end
     elseif cmd == "onde" then
         local f = GetMouseFoci and GetMouseFoci()[1] or (GetMouseFocus and GetMouseFocus())
         if not f or f == WorldFrame then
-            print(tag .. "nada sob o mouse (passe o mouse sobre uma linha e use uma macro ou tecla com /azo onde)")
+            print(tag .. ns.L.MSG_ONDE_NADA)
         else
-            print(tag .. "sob o mouse:")
+            print(tag .. ns.L.MSG_ONDE)
             local nivel = 0
             while f and f ~= UIParent and nivel < 12 do
                 local nome = f.GetName and f:GetName() or "(sem nome)"
@@ -822,29 +865,29 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
         elseif arg == "off" then AzerothOriginalDB.itens = false
         else AzerothOriginalDB.itens = not AzerothOriginalDB.itens end
         buildIndex()
-        print(tag .. "nomes de itens " .. (AzerothOriginalDB.itens and ("ligados (" .. totalItens .. " nomes)") or "desligados")
-              .. ". Reabra as janelas ou use /reload para ver em tudo.")
+        print(tag .. format(ns.L.MSG_ITENS, AzerothOriginalDB.itens and format(ns.L.MSG_LIGADOS_N, totalItens) or ns.L.MSG_DESLIGADOS))
         agendar()
     elseif cmd == "add" then
         local f = quadroSobMouse()
         if not f then
-            print(tag .. "passe o mouse sobre o texto que não foi trocado e digite /azo add de novo")
+            print(tag .. ns.L.MSG_ADD_DICA)
         else
             AzerothOriginalDB.quadros = AzerothOriginalDB.quadros or {}
             AzerothOriginalDB.quadros[f:GetName()] = true
-            print(tag .. "agora também reviso o quadro " .. f:GetName())
+            print(tag .. format(ns.L.MSG_ADD_OK, f:GetName()))
         end
     elseif cmd == "" and ns.AbrirJanela then
         ns.AbrirJanela()
     elseif cmd == "quadros" then
         for nome in pairs(AzerothOriginalDB.quadros or {}) do print("  " .. nome) end
     else
-        print(tag .. (enabled() and "ligado" or "desligado") .. ": " .. totalLugares .. " lugares, NPCs "
-              .. (AzerothOriginalDB.npcs and (totalNpcs .. " nomes") or "desligados (/azo npcs on)") .. ".")
+        local L = ns.L
+        print(tag .. format(L.MSG_STATUS, enabled() and L.LIGADO or L.DESLIGADO, totalLugares,
+            AzerothOriginalDB.npcs and format(L.MSG_LIGADOS_N, totalNpcs) or L.MSG_DESLIGADOS,
+            AzerothOriginalDB.itens and format(L.MSG_LIGADOS_N, totalItens) or L.MSG_DESLIGADOS) .. "  [" .. ns.LOCALE .. "]")
         if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("Questie") or (IsAddOnLoaded and IsAddOnLoaded("Questie")) then
-            print("  Questie: " .. (questieOk and ("integrado (" .. linhasQuestie .. " linhas)")
-                  or ("carregado, mas linhas do rastreador não encontradas (linePool1 = " .. tostring(_G.linePool1 ~= nil) .. ")")))
+            print("  Questie: " .. (questieOk and format(L.INTEGRADO, linhasQuestie) or L.AGUARDANDO))
         end
-        print("  /azo (janela) | status | diag | mapa | on | off | npcs on|off | itens on|off | teste <texto> | onde | add | quadros")
+        print("  " .. L.MSG_AJUDA)
     end
 end

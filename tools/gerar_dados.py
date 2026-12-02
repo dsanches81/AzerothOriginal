@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
-Gera o Data.lua do addon Azeroth Original cruzando os nomes de lugares do jogo
-em enUS e ptBR (tabelas AreaTable, Map e UiMap), pelo mesmo ID.
+Gera o Data_<idioma>.lua do addon Azeroth Original cruzando os nomes de lugares
+do jogo em inglês (enUS) e no idioma escolhido (tabelas AreaTable, Map e UiMap),
+pelo mesmo ID.
 
 Uso:
-    python gerar_dados.py                 # baixa do wago.tools (precisa de internet)
-    python gerar_dados.py --pasta csv     # usa CSVs já baixados à mão
+    python gerar_dados.py                      # português (ptBR), baixa do wago.tools
+    python gerar_dados.py --locale esES        # espanhol da Espanha
+    python gerar_dados.py --locale esMX        # espanhol da América Latina
+    python gerar_dados.py --pasta csv          # usa CSVs já baixados à mão
 
-No modo --pasta, salve os arquivos com estes nomes:
+No modo --pasta, salve os arquivos com estes nomes (exemplo para ptBR):
     AreaTable.enUS.csv  AreaTable.ptBR.csv
     Map.enUS.csv        Map.ptBR.csv
     UiMap.enUS.csv      UiMap.ptBR.csv
@@ -20,11 +23,12 @@ import argparse, collections, csv, io, os, sys, urllib.request
 TABELAS = ["AreaTable", "Map", "UiMap"]
 EXTRA = ""  # ex.: "&build=1.60.1.12345" para puxar de um build específico
 URL = "https://wago.tools/db2/{tabela}/csv?locale={loc}{extra}"
-SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Data.lua")
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+IDIOMA_DO_LOCALE = {"ptBR": "pt", "esES": "es", "esMX": "es"}
 
 # Palavras/frases comuns demais para trocar sozinhas (geram falso positivo).
 # Edite à vontade; para ajustes finos use também Config.lua no jogo.
-GENERICOS = {
+GENERICOS_PT = {
     "Lar", "Casa", "Porto", "Ponte", "Torre", "Mina", "Vale", "Lago", "Forte",
     "Caverna", "Floresta", "Templo", "Ruínas", "Cemitério", "Estábulo",
     "Estábulos", "Taverna", "Estalagem", "Ferraria", "Banco", "Arena", "Prisão",
@@ -41,6 +45,30 @@ GENERICOS = {
     "Poço", "Tumba", "Túmulo", "Mausoléu", "Ossuário", "Torreão",
     "Casa de Leilões", "Banco Real", "Taverna", "Arena", "Ateliê",
 }
+GENERICOS_ES = {
+    "Hogar", "Casa", "Puerto", "Puente", "Torre", "Mina", "Valle", "Lago", "Fuerte",
+    "Cueva", "Caverna", "Bosque", "Templo", "Ruinas", "Cementerio", "Establo",
+    "Establos", "Taberna", "Posada", "Herrería", "Banco", "Arena", "Prisión",
+    "Nido", "Jardín", "Granja", "Mercado", "Plaza", "Cripta", "Guarida",
+    "Campamento", "Puesto", "Muelle", "Muelles", "Faro", "Molino", "Aserradero",
+    "Biblioteca", "Catedral", "Capilla", "Iglesia", "Cuartel", "Muralla",
+    "Puerta", "Fortaleza", "Ciudadela", "Abismo", "Isla", "Costa", "Playa",
+    "Colina", "Colinas", "Montaña", "Meseta", "Pantano", "Desierto", "Claro",
+    "Gruta", "Túnel", "Túneles", "Alcantarilla", "Alcantarillas", "Granero",
+    "Taller", "Laboratorio", "Santuario", "Altar", "Trono", "Cámara", "Salón",
+    "Patio", "Jardines", "Ruina", "Base", "Oasis", "Monasterio", "Camino",
+    "Encrucijada", "Pueblo", "Aldea", "Ciudad", "Río", "Mar", "Océano",
+    "Cascada", "Fuente", "Pozo", "Tumba", "Mausoleo", "Osario", "Torreón",
+    "Casa de subastas", "Banco Real", "Albergue",
+}
+GENERICOS_POR_IDIOMA = {"pt": GENERICOS_PT, "es": GENERICOS_ES}
+GENERICOS = GENERICOS_PT
+
+
+def definir_idioma(locale):
+    """Escolhe a lista de palavras genéricas do idioma (usada por valido())."""
+    global GENERICOS
+    GENERICOS = GENERICOS_POR_IDIOMA.get(IDIOMA_DO_LOCALE.get(locale, ""), set())
 LIXO = ("UNUSED", "DNT", "[", "zz", "TEST", "Test ", "Dev ", "(old)", "OLD ")
 
 
@@ -113,9 +141,13 @@ def lua_str(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pasta", help="pasta com os CSVs baixados à mão")
-    ap.add_argument("--saida", default=SAIDA)
+    ap.add_argument("--locale", default="ptBR", help="idioma do jogo: ptBR, esES, esMX (padrão ptBR)")
+    ap.add_argument("--saida", help="arquivo de saída (padrão: Data_<locale>.lua na raiz do addon)")
     ap.add_argument("--build", help="build do wago.tools (ex.: o build do Forever)")
     args = ap.parse_args()
+    loc = args.locale
+    definir_idioma(loc)
+    saida = args.saida or os.path.join(RAIZ, f"Data_{loc}.lua")
     global EXTRA
     if args.build:
         EXTRA = "&build=" + args.build
@@ -125,13 +157,13 @@ def main():
     for t in TABELAS:
         try:
             en = mapear(carregar(t, "enUS", args.pasta))
-            pt = mapear(carregar(t, "ptBR", args.pasta))
+            pt = mapear(carregar(t, loc, args.pasta))
         except Exception as e:
             print(f"  aviso: pulei {t}: {e}")
             continue
         iguais = sum(1 for k in pt if k in en and pt[k] == en[k])
         if pt and iguais / len(pt) > 0.9:
-            sys.exit(f"{t}: ptBR e enUS vieram quase idênticos; o idioma não foi aplicado no download.")
+            sys.exit(f"{t}: {loc} e enUS vieram quase idênticos; o idioma não foi aplicado no download.")
         for k, nome_pt in pt.items():
             nome_en = en.get(k)
             if nome_pt and nome_pt == nome_en and len(nome_pt) >= 4 and " " in nome_pt \
@@ -151,9 +183,9 @@ def main():
     if not final:
         sys.exit("Nenhum nome gerado. Verifique os downloads/CSVs.")
 
-    with open(args.saida, "w", encoding="utf-8", newline="\n") as f:
-        f.write("-- ARQUIVO GERADO por tools/gerar_dados.py. Não edite; use Config.lua.\n")
-        f.write("local _, ns = ...\nns.data = {\n")
+    with open(saida, "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"-- ARQUIVO GERADO por tools/gerar_dados.py ({loc}). Não edite; use Config.lua.\n")
+        f.write(f"local _, ns = ...\nif GetLocale() ~= {lua_str(loc)} then return end\nns.data = {{\n")
         for k in sorted(final):
             f.write(f"    [{lua_str(k)}] = {lua_str(final[k])},\n")
         f.write("}\n")
@@ -162,9 +194,9 @@ def main():
             f.write(f"    {lua_str(k)},\n")
         f.write("}\n")
 
-    print(f"OK: {len(final)} nomes gravados em {os.path.normpath(args.saida)}")
+    print(f"OK ({loc}): {len(final)} nomes gravados em {os.path.normpath(saida)}")
     if conflitos:
-        print(f"{len(conflitos)} nomes ambíguos ignorados (mesmo nome PT, originais diferentes), ex.:")
+        print(f"{len(conflitos)} nomes ambíguos ignorados (mesmo nome traduzido, originais diferentes), ex.:")
         for nome, c in conflitos[:10]:
             print(f"   {nome}: {c}")
 

@@ -1,6 +1,7 @@
 -- Janela de opções do Azeroth Original (/azo) e entrada no menu Opções > AddOns.
 local ADDON, ns = ...
 
+local L = ns.L
 local LARGURA, ALTURA = 460, 650
 local janela
 
@@ -72,31 +73,31 @@ local function construir()
     end
 
     local sub = texto(f, "GameFontDisableSmall",
-        "Jogo em português, nomes originais em inglês.")
+        L.SUBTITULO)
     linha(sub, 4, 22)
 
     -- Geral
-    f.cbLigado = caixa(f, "Ativar o addon", "Desliga tudo de uma vez.", function(v)
+    f.cbLigado = caixa(f, L.ATIVAR, L.ATIVAR_DICA, function(v)
         db.enabled = v; ns.Reaplicar(); f:Atualizar()
     end)
     linha(f.cbLigado)
 
-    f.cbNpcs = caixa(f, "Trocar também os nomes de NPCs",
-        "\"Magistrado Salomão\" vira \"Magistrate Solomon\". Vale para missões, objetivos, tooltips e chat.",
+    local notaRetail = ns.RETAIL and ("\n\n|cffffcc00" .. L.NOTA_RETAIL .. "|r") or ""
+
+    f.cbNpcs = caixa(f, L.NPCS, L.NPCS_DICA .. notaRetail,
         function(v) db.npcs = v; ns.Reaplicar(); f:Atualizar() end)
     linha(f.cbNpcs)
 
-    f.cbItens = caixa(f, "Trocar também os nomes de itens",
-        "\"Escamas Cristalizadas\" vira \"Crystalized Scales\". Útil para pesquisar em sites internacionais. Vale para tooltips, bolsas, objetivos e recompensas.",
+    f.cbItens = caixa(f, L.ITENS, L.ITENS_DICA .. notaRetail,
         function(v) db.itens = v; ns.Reaplicar(); f:Atualizar() end)
     linha(f.cbItens, 0, 36)
 
     -- Áreas
-    local cab = texto(f, "GameFontNormal", "Onde trocar os nomes")
+    local cab = texto(f, "GameFontNormal", L.ONDE)
     linha(cab, 4, 22)
     f.cbAreas = {}
     for _, a in ipairs(ns.AREAS) do
-        local cb = caixa(f, a.nome, nil, function(v)
+        local cb = caixa(f, L["AREA_" .. a.chave], nil, function(v)
             db.areas[a.chave] = v; ns.Reaplicar(); f:Atualizar()
         end)
         cb.chave = a.chave
@@ -106,12 +107,12 @@ local function construir()
     y = y - 4
 
     -- Teste
-    local cabT = texto(f, "GameFontNormal", "Testar uma frase")
+    local cabT = texto(f, "GameFontNormal", L.TESTAR)
     linha(cabT, 4, 22)
     local eb = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
     eb:SetSize(LARGURA - 50, 22)
     eb:SetAutoFocus(false)
-    eb:SetText("Vá a Vila d'Ouro, na Floresta de Elwynn.")
+    eb:SetText(L.TESTE_EXEMPLO)
     linha(eb, 8, 26)
     local resultado = texto(f, "GameFontHighlightSmall")
     resultado:SetWidth(LARGURA - 44)
@@ -124,7 +125,7 @@ local function construir()
     f.testar = testar
 
     -- Status
-    local cabS = texto(f, "GameFontNormal", "Status")
+    local cabS = texto(f, "GameFontNormal", L.STATUS)
     linha(cabS, 4, 20)
     f.status = texto(f, "GameFontHighlightSmall")
     f.status:SetWidth(LARGURA - 44)
@@ -135,24 +136,24 @@ local function construir()
 
     -- Rodapé
     local credito = texto(f, "GameFontDisableSmall",
-        "Feito por |cffb48cffParty de Dois|r  ·  Twitch e TikTok: |cffffffffpartydedois|r")
+        L.CREDITO)
     credito:SetPoint("BOTTOMLEFT", 18, 70)
 
     local aviso = texto(f, "GameFontDisableSmall",
-        "Ao desligar algo, o que já foi trocado na tela volta ao português depois de Recarregar.")
+        L.AVISO)
     aviso:SetWidth(LARGURA - 40)
     aviso:SetPoint("BOTTOMLEFT", 18, 42)
 
     local recarregar = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
     recarregar:SetSize(150, 24)
     recarregar:SetPoint("BOTTOMLEFT", 16, 12)
-    recarregar:SetText("Recarregar interface")
+    recarregar:SetText(L.RECARREGAR)
     recarregar:SetScript("OnClick", ReloadUI)
 
     local fechar = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
     fechar:SetSize(100, 24)
     fechar:SetPoint("BOTTOMRIGHT", -16, 12)
-    fechar:SetText("Fechar")
+    fechar:SetText(L.FECHAR)
     fechar:SetScript("OnClick", function() f:Hide() end)
 
     function f:Atualizar()
@@ -166,19 +167,20 @@ local function construir()
         end
         local st = ns.Status()
         local q
-        if not st.questieCarregado then q = "|cff999999não instalado|r"
-        elseif st.questieOk then q = "|cff33ff33integrado|r (" .. st.linhasQuestie .. " linhas do rastreador)"
-        else q = "|cffffcc00carregado, aguardando o rastreador|r" end
+        if not st.questieCarregado then q = "|cff999999" .. L.NAO_INSTALADO .. "|r"
+        elseif st.questieOk then q = "|cff33ff33" .. format(L.INTEGRADO, st.linhasQuestie) .. "|r"
+        else q = "|cffffcc00" .. L.AGUARDANDO .. "|r" end
+        local off = "|cff999999" .. L.DESLIGADO .. "|r"
         self.status:SetText(
-            "Addon: " .. (st.ligado and "|cff33ff33ligado|r" or "|cffff3333desligado|r") ..
-            "\nNomes de lugares: " .. st.lugares ..
-            "\nNomes de NPCs: " .. (db.npcs and st.npcs or "|cff999999desligado|r") ..
-            "\nNomes de itens: " .. (db.itens and st.itens or "|cff999999desligado|r") ..
-            "\nQuestie: " .. q ..
-            "\nModo abrangente: " .. (st.global and ("|cff33ff33ativo|r (" .. st.globalTrocas .. " textos trocados)") or "|cffff3333inativo|r") ..
-            "   |cff999999v" .. (ns.VERSAO or "?") .. "|r")
+            L.ADDON .. ": " .. (st.ligado and ("|cff33ff33" .. L.LIGADO .. "|r") or ("|cffff3333" .. L.DESLIGADO .. "|r")) ..
+            "\n" .. L.LUGARES_N .. ": " .. st.lugares ..
+            "\n" .. L.NPCS_N .. ": " .. (db.npcs and st.npcs or off) ..
+            "\n" .. L.ITENS_N .. ": " .. (db.itens and st.itens or off) ..
+            "\n" .. L.QUESTIE .. ": " .. q ..
+            "\n" .. L.MODO_ABR .. ": " .. (st.global and ("|cff33ff33" .. format(L.ATIVO, st.globalTrocas) .. "|r") or ("|cffff3333" .. L.INATIVO .. "|r")) ..
+            "   |cff999999v" .. (ns.VERSAO or "?") .. " · " .. ns.LOCALE .. "|r")
         if #st.erros > 0 then
-            self.erros:SetText("Erros:\n" .. table.concat(st.erros, "\n"))
+            self.erros:SetText(L.ERROS .. "\n" .. table.concat(st.erros, "\n"))
         else
             self.erros:SetText("")
         end
@@ -207,12 +209,12 @@ local function registrarNasOpcoes()
     local t = texto(painel, "GameFontNormalLarge", "Azeroth Original")
     t:SetPoint("TOPLEFT", 16, -16)
     local d = texto(painel, "GameFontHighlight",
-        "Jogo em português com os nomes originais em inglês.\nAs opções ficam numa janela própria (também abre com /azo).")
+        L.PAINEL_DESC)
     d:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -8)
     local b = CreateFrame("Button", nil, painel, "UIPanelButtonTemplate")
     b:SetSize(160, 26)
     b:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -12)
-    b:SetText("Abrir opções")
+    b:SetText(L.ABRIR)
     b:SetScript("OnClick", function()
         if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
         ns.AbrirJanela()

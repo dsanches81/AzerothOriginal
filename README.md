@@ -1,10 +1,10 @@
 # Azeroth Original
 
-**English** · [Português](#português)
+**English** · [Português](#português) · [Español](#español)
 
-An addon for **World of Warcraft: Forever** for Brazilian Portuguese (ptBR) players: keep the game in Portuguese, but see the **original English names** of places (and, optionally, NPCs and items) everywhere in the interface.
+An addon for **World of Warcraft (Retail and WoW: Forever)** for **Portuguese (ptBR) and Spanish (esES, esMX)** players: keep the game in your language, but see the **original English names** of places (and, optionally, NPCs and items) everywhere in the interface.
 
-Made for veterans who played before the Portuguese localization existed and still think of *Stormwind*, *Ironforge* and *Elwynn Forest*, not *Ventobravo*, *Altaforja* and *Floresta de Elwynn*.
+Made for veterans who played before the localization existed and still think of *Stormwind*, *Ironforge* and *Elwynn Forest*, not *Ventobravo*/*Ventormenta*, *Altaforja*/*Forjaz* and *Floresta*/*Bosque de Elwynn*.
 
 > Leve esta carta ao ferreiro em Vila d'Ouro, na Floresta de Elwynn, e depois siga para Ventobravo.
 >
@@ -16,8 +16,8 @@ Made for veterans who played before the Portuguese localization existed and stil
 - Quest text, objectives and rewards, NPC dialogue (gossip) and Talking Heads
 - Maps: world map titles and hover labels, minimap, zone text, flight map
 - Tooltips, NPC speech and system messages in chat ("You discovered Raven Hill")
-- Questie tracker and other addons' text (e.g. EllesmereUI) via the comprehensive mode
-- **Optional:** NPC names ("Magistrado Salomão" → "Magistrate Solomon") and item names ("Escamas Cristalizadas" → "Crystalized Scales"), handy for searching international sites like Wowhead
+- Questie tracker (Forever) and other addons' text (e.g. EllesmereUI) via the comprehensive mode
+- **Optional:** NPC names ("Magistrado Salomão" → "Magistrate Solomon") and item names ("Escamas Cristalizadas" → "Crystalized Scales"), handy for searching international sites like Wowhead. On Retail these cover classic-era content.
 
 Player chat is never changed.
 
@@ -38,7 +38,7 @@ License: GPLv3. World of Warcraft is a trademark of Blizzard Entertainment; this
 
 ## Português
 
-Addon para **World of Warcraft: Forever** que mantém o jogo em **português (ptBR)**, mas mostra os **nomes de lugares originais em inglês** nos textos de missões e diálogos.
+Addon para **World of Warcraft (Retail e WoW: Forever)** que mantém o jogo em **português (ptBR)** (também funciona em espanhol), mas mostra os **nomes de lugares originais em inglês** nos textos de missões e diálogos.
 
 Feito para quem joga desde antes da tradução e se acostumou com *Stormwind*, *Ironforge* e *Elwynn Forest*.
 
@@ -56,9 +56,9 @@ Feito para quem joga desde antes da tradução e se acostumou com *Stormwind*, *
 - Falas de NPC no chat: diz, grita, sussurra, emotes de chefe
 - Mapas: minimapa, aviso ao entrar numa zona, mapa-múndi e mapa de voo
 - Tooltips: pinos do mapa, pontos de voo, pedra de regresso etc.
-- Rastreador do **Questie**: cabeçalhos de zona e objetivos
+- Rastreador do **Questie** (Forever): cabeçalhos de zona e objetivos
 - **Nomes de NPCs** (opcional, `/azo npcs on`): "Magistrado Salomão" → "Magistrate Solomon", também nas tooltips, objetivos e no chat
-- **Nomes de itens** (opcional, `/azo itens on`): "Escamas Cristalizadas" → "Crystalized Scales". Útil para pesquisar em sites internacionais como o Wowhead
+- **Nomes de itens** (opcional, `/azo itens on`): "Escamas Cristalizadas" → "Crystalized Scales". Útil para pesquisar em sites internacionais como o Wowhead. No Retail, NPCs e itens cobrem o conteúdo clássico (os dados vêm da base do Forever)
 
 Não altera o chat de jogadores, por escolha.
 
@@ -72,7 +72,7 @@ Não altera o chat de jogadores, por escolha.
 ## Instalação
 
 1. Baixe o repositório (botão **Code → Download ZIP**) ou a release mais recente.
-2. Copie a pasta `AzerothOriginal` para `World of Warcraft\_forever_\Interface\AddOns\` (a pasta precisa se chamar exatamente `AzerothOriginal`).
+2. Copie a pasta `AzerothOriginal` para `World of Warcraft\_retail_\Interface\AddOns\` (Retail) ou `World of Warcraft\_forever_\Interface\AddOns\` (Forever). A pasta precisa se chamar exatamente `AzerothOriginal`.
 3. Entre no jogo e digite `/azo` para abrir as opções.
 
 Tudo já vem pronto: os mais de 7.800 nomes de lugares, 8.200 de NPCs e 16.000 de itens estão incluídos no addon. Não é preciso instalar nem rodar mais nada.
@@ -121,3 +121,23 @@ Reportar bugs ou nomes errados nas *issues* ajuda tanto quanto!
 ## Licença
 
 [GPLv3](LICENSE), a mesma licença do Questie e do QuestieDB, de onde vêm os dados de NPCs e de zonas do rastreador. World of Warcraft e os nomes do jogo são marcas da Blizzard Entertainment. Este projeto não é afiliado à Blizzard.
+
+---
+
+## Español
+
+Addon para **World of Warcraft (Retail y WoW: Forever)** que mantiene el juego en **español (esES y esMX)**, pero muestra los **nombres originales en inglés** de los lugares (y, opcionalmente, de los PNJ y objetos).
+
+> Lleva esta carta al herrero de la Ciudad de Ventormenta, en el Bosque de Elwynn, y luego ve a Forjaz.
+>
+> **se convierte en**
+>
+> Lleva esta carta al herrero de la Stormwind City, en el Elwynn Forest, y luego ve a Ironforge.
+
+- Funciona en misiones, diálogos, mapas, tooltips, chat (PNJ y sistema), el rastreador de Questie y textos de otros addons (modo amplio).
+- **Opcional:** nombres de PNJ y de objetos en inglés, útil para buscar en webs internacionales como Wowhead.
+- El chat de los jugadores nunca se modifica.
+- Escribe `/azo` para abrir la ventana de opciones (en español).
+- Limitaciones: los nombres sobre la cabeza de los PNJ los dibuja el motor del juego (no hay API para cambiarlos), el audio doblado mantiene los nombres en español y los nombres pintados en el arte del mapa forman parte de la imagen.
+
+¿Encontraste un nombre mal cambiado? Abre una *issue* en GitHub con la frase original y cómo quedó (`/azo teste <frase>`).
