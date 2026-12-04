@@ -657,13 +657,25 @@ local function corrigirTooltip(tt)
     local nome = tt:GetName()
     if not nome then return end
     local mudou = false
+    -- tooltip de habilidade: o título só troca inteiro (nunca "Fé Dauntless")
+    local ehHabilidade = false
+    if tt.GetSpell then
+        local ok, _, id = pcall(tt.GetSpell, tt)
+        ehHabilidade = ok and id ~= nil and not (issecretvalue and issecretvalue(id))
+    end
     for i = 1, tt:NumLines() do
         for _, lado in ipairs({ "TextLeft", "TextRight" }) do
             local fs = _G[nome .. lado .. i]
             if fs then
                 local ok, t = pcall(fs.GetText, fs)
                 if ok and legivel(t) then
-                    local nt = Translate(t)
+                    -- título da tooltip: nome inteiro de habilidade (opcional)
+                    local nt
+                    if i == 1 and lado == "TextLeft" then
+                        nt = (ns.NomeHabilidade and ns.NomeHabilidade(t)) or (ehHabilidade and t) or Translate(t)
+                    else
+                        nt = Translate(t)
+                    end
                     if nt ~= t then fs:SetText(nt); mudou = true end
                 end
             end
@@ -867,6 +879,17 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
         buildIndex()
         print(tag .. format(ns.L.MSG_ITENS, AzerothOriginalDB.itens and format(ns.L.MSG_LIGADOS_N, totalItens) or ns.L.MSG_DESLIGADOS))
         agendar()
+    elseif (cmd == "habilidades" or cmd == "skills" or cmd == "hechizos") and rest:lower() == "diag" then
+        if ns.HabDiag then ns.HabDiag() end
+    elseif cmd == "habilidades" or cmd == "skills" or cmd == "hechizos" then
+        local arg = rest:lower()
+        if arg == "on" then AzerothOriginalDB.habilidades = true
+        elseif arg == "off" then AzerothOriginalDB.habilidades = false
+        else AzerothOriginalDB.habilidades = not AzerothOriginalDB.habilidades end
+        if ns.AtivarHabilidades then ns.AtivarHabilidades() end
+        local st = ns.HabStatus and ns.HabStatus() or { total = 0 }
+        print(tag .. format(ns.L.MSG_HABILIDADES, AzerothOriginalDB.habilidades
+            and format(ns.L.MSG_LIGADOS_N, st.total) or ns.L.MSG_DESLIGADOS))
     elseif cmd == "add" then
         local f = quadroSobMouse()
         if not f then

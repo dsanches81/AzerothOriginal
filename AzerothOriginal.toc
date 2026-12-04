@@ -1,15 +1,15 @@
 ## Interface: 120105, 16001
 ## Title: Azeroth Original
-## Notes: Keep WoW (Retail and Forever) in Portuguese or Spanish but show the original English names of places (and optionally NPCs and items) in quests, dialogue, maps and Questie.
-## Notes-ptBR: Jogue em português (pt-BR) com os nomes originais em inglês (lugares e, opcionalmente, NPCs) nas missões, diálogos, mapas e no Questie.
+## Notes: Keep WoW (Retail and Forever) in Portuguese or Spanish but show the original English names of places (and optionally NPCs, items, spells and talents) in quests, dialogue, maps and Questie.
+## Notes-ptBR: Jogue em português (pt-BR) com os nomes originais em inglês (lugares e, opcionalmente, NPCs, itens, habilidades e talentos) nas missões, diálogos, mapas e no Questie.
 ## Author: Under
 ## X-Website: https://www.twitch.tv/partydedois
 ## X-Donate: https://paypal.me/partydedois
 ## Version: @project-version@
 ## SavedVariables: AzerothOriginalDB
 ## X-Curse-Project-ID: 1820623
-## Notes-esES: Juega en español con los nombres originales en inglés (lugares y, opcionalmente, PNJ y objetos) en misiones, diálogos, mapas y Questie.
-## Notes-esMX: Juega en español con los nombres originales en inglés (lugares y, opcionalmente, PNJ y objetos) en misiones, diálogos, mapas y Questie.
+## Notes-esES: Juega en español con los nombres originales en inglés (lugares y, opcionalmente, PNJ, objetos, hechizos y talentos) en misiones, diálogos, mapas y Questie.
+## Notes-esMX: Juega en español con los nombres originales en inglés (lugares y, opcionalmente, PNJ, objetos, hechizos y talentos) en misiones, diálogos, mapas y Questie.
 
 Locale.lua
 Data_ptBR.lua
@@ -20,4 +20,6 @@ DataQuestie_esES.lua
 DataQuestie_esMX.lua
 Config.lua
 Core.lua
+DataHabilidades.lua
+Habilidades.lua
 UI.lua

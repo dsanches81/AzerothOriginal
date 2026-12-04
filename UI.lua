@@ -2,7 +2,7 @@
 local ADDON, ns = ...
 
 local L = ns.L
-local LARGURA, ALTURA = 460, 650
+local LARGURA, ALTURA = 460, 700
 local janela
 
 local function criarFrame()
@@ -90,7 +90,11 @@ local function construir()
 
     f.cbItens = caixa(f, L.ITENS, L.ITENS_DICA .. notaRetail,
         function(v) db.itens = v; ns.Reaplicar(); f:Atualizar() end)
-    linha(f.cbItens, 0, 36)
+    linha(f.cbItens)
+
+    f.cbHab = caixa(f, L.HABILIDADES, L.HABILIDADES_DICA,
+        function(v) db.habilidades = v; if v and ns.AtivarHabilidades then ns.AtivarHabilidades() end; f:Atualizar() end)
+    linha(f.cbHab, 0, 36)
 
     -- Áreas
     local cab = texto(f, "GameFontNormal", L.ONDE)
@@ -129,7 +133,7 @@ local function construir()
     linha(cabS, 4, 20)
     f.status = texto(f, "GameFontHighlightSmall")
     f.status:SetWidth(LARGURA - 44)
-    linha(f.status, 6, 88)
+    linha(f.status, 6, 102)
     f.erros = texto(f, "GameFontRedSmall")
     f.erros:SetWidth(LARGURA - 44)
     f.erros:SetPoint("TOPLEFT", f.status, "BOTTOMLEFT", 0, -4)
@@ -160,6 +164,7 @@ local function construir()
         self.cbLigado:SetChecked(db.enabled)
         self.cbNpcs:SetChecked(db.npcs)
         self.cbItens:SetChecked(db.itens)
+        self.cbHab:SetChecked(db.habilidades)
         for _, cb in ipairs(self.cbAreas) do
             cb:SetChecked(db.areas[cb.chave] ~= false)
             cb:SetEnabled(db.enabled and true or false)
@@ -171,11 +176,13 @@ local function construir()
         elseif st.questieOk then q = "|cff33ff33" .. format(L.INTEGRADO, st.linhasQuestie) .. "|r"
         else q = "|cffffcc00" .. L.AGUARDANDO .. "|r" end
         local off = "|cff999999" .. L.DESLIGADO .. "|r"
+        local hab = ns.HabStatus and ns.HabStatus() or { total = 0 }
         self.status:SetText(
             L.ADDON .. ": " .. (st.ligado and ("|cff33ff33" .. L.LIGADO .. "|r") or ("|cffff3333" .. L.DESLIGADO .. "|r")) ..
             "\n" .. L.LUGARES_N .. ": " .. st.lugares ..
             "\n" .. L.NPCS_N .. ": " .. (db.npcs and st.npcs or off) ..
             "\n" .. L.ITENS_N .. ": " .. (db.itens and st.itens or off) ..
+            "\n" .. L.HABILIDADES_N .. ": " .. (db.habilidades and (hab.pronto and hab.total or "...") or off) ..
             "\n" .. L.QUESTIE .. ": " .. q ..
             "\n" .. L.MODO_ABR .. ": " .. (st.global and ("|cff33ff33" .. format(L.ATIVO, st.globalTrocas) .. "|r") or ("|cffff3333" .. L.INATIVO .. "|r")) ..
             "   |cff999999v" .. (ns.VERSAO or "?") .. " · " .. ns.LOCALE .. "|r")

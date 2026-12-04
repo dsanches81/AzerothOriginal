@@ -38,6 +38,7 @@ cd tools
 python gerar_dados.py --locale ptBR      # lugares, a partir das tabelas do jogo (wago.tools); repita com esES e esMX
 python gerar_questie.py --locale ptBR    # zonas do Questie, NPCs e itens (Questie/QuestieDB); repita com esES e esMX
 python gerar_retail.py --locale ptBR --build <build>   # Retail: itens, NPCs e lugares -> AzerothOriginal_Retail/DataRetail_<locale>.lua; repita com esES e esMX
+python gerar_habilidades.py --build <build> --antigo auto   # habilidades e talentos (Retail + números antigos do Classic Era para o Forever) -> DataHabilidades.lua
 ```
 
 Os nomes de NPCs e as zonas do rastreador vêm dos projetos [Questie](https://github.com/Questie/Questie) e [QuestieDB](https://github.com/Questie/QuestieDB), que mantêm o Forever em inglês e pt-BR.

@@ -13,6 +13,10 @@ ns.SUPORTADO = ns.IDIOMA ~= nil
 local T = {}
 
 T.pt = {
+    HABILIDADES = "Trocar também os nomes de habilidades e talentos",
+    HABILIDADES_DICA = "\"Bola de Fogo\" vira \"Fireball\". Vale para o livro de habilidades, talentos, especializações, treinadores e tooltips de habilidades. Não mexe no texto de missões, na barra de conjuração nem no log de combate.",
+    HABILIDADES_N = "Nomes de habilidades",
+    MSG_HABILIDADES = "nomes de habilidades %s. Reabra as janelas ou use /reload para ver em tudo.",
     SUBTITULO = "Jogo em português, nomes originais em inglês.",
     ATIVAR = "Ativar o addon", ATIVAR_DICA = "Desliga tudo de uma vez.",
     NPCS = "Trocar também os nomes de NPCs",
@@ -56,6 +60,10 @@ T.pt = {
 }
 
 T.es = {
+    HABILIDADES = "Cambiar también los nombres de hechizos y talentos",
+    HABILIDADES_DICA = "\"Bola de Fuego\" pasa a \"Fireball\". Vale para el libro de hechizos, talentos, especializaciones, instructores y tooltips de hechizos. No cambia el texto de misiones, la barra de lanzamiento ni el registro de combate.",
+    HABILIDADES_N = "Nombres de hechizos",
+    MSG_HABILIDADES = "nombres de hechizos %s. Vuelve a abrir las ventanas o usa /reload para verlo en todo.",
     SUBTITULO = "Juego en español, nombres originales en inglés.",
     ATIVAR = "Activar el addon", ATIVAR_DICA = "Lo desactiva todo de una vez.",
     NPCS = "Cambiar también los nombres de PNJ",
@@ -100,6 +108,10 @@ T.es = {
 
 -- Idiomas sem tradução da interface usam inglês
 T.en = {
+    HABILIDADES = "Also replace spell and talent names",
+    HABILIDADES_DICA = "Spells, talents and specializations are shown with their original English name in the spellbook, talents, trainers and spell tooltips. Quest text, cast bars and the combat log are left alone.",
+    HABILIDADES_N = "Spell names",
+    MSG_HABILIDADES = "spell names %s. Reopen windows or /reload to see it everywhere.",
     SUBTITULO = "Game in your language, original English names.",
     ATIVAR = "Enable the addon", ATIVAR_DICA = "Turns everything off at once.",
     NPCS = "Also replace NPC names", NPCS_DICA = "NPC names are shown with their original English name.",

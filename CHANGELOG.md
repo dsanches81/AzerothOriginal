@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.0
+- Nova opção: nomes de **habilidades, talentos e especializações** em inglês (desligada por padrão). Vale para o livro de habilidades, talentos, treinadores e o título das tooltips de habilidade. Só troca quando o texto inteiro é o nome, nunca no meio de frases, e não mexe na barra de conjuração nem no log de combate.
+- Um único arquivo de dados (só os nomes em inglês) serve para todos os idiomas: o nome traduzido vem do próprio jogo. No Forever, os talentos, patentes e habilidades exclusivas vêm dos dados do próprio Forever.
+- Tooltips de habilidade não trocam mais só um pedaço do título (ex.: "Fé Inabalável" virava "Fé Dauntless" com NPCs ou itens ligados).
+- Novo comando `/azo habilidades on|off`.
+
 ## v1.3.0
 - **Espanhol** (esES e esMX): o addon agora detecta o idioma do jogo e carrega só os dados e as regras daquela língua. Janela e mensagens em português, espanhol ou inglês.
 - Suporte ao **Retail** (Midnight 12.1.5), além do WoW: Forever, no mesmo pacote.
