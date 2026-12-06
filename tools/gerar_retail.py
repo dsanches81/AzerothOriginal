@@ -34,7 +34,7 @@ LUGARES = {"AreaTable": "AreaName_lang", "Map": "MapName_lang", "UiMap": "Name_l
 ITENS = {"ItemSparse": "Display_lang"}
 NPCS = {"Creature": "Name_lang"}
 
-LIXO_EXTRA = ("(", "[", "<", "DND", "DNT", "Only GM", "UNUSED", "zz", "TEST", "Test ",
+LIXO_EXTRA = ("(", "[", "<", "DND", "DNT", "Only GM", "UNUSED", "TEST", "Test ",
               "Trigger", "Bunny", "Invisible", "Deprecated", "OLD", "Monster -", "PH ", "[PH]")
 
 
@@ -113,7 +113,7 @@ def valido_entidade(pt, en):
         return False
     if re.match(r"^[A-Z]{2,3}'[A-Z]", pt):      # AD'Arc, AD'Esc: criaturas internas de teste
         return False
-    if any(x in pt or x in en for x in LIXO_EXTRA):
+    if any(x in pt or x in en for x in LIXO_EXTRA) or pt.startswith("zz") or en.startswith("zz"):
         return False
     return not any(ch.isdigit() for ch in pt + en)
 

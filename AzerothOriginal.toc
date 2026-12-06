@@ -22,4 +22,5 @@ Config.lua
 Core.lua
 DataHabilidades.lua
 Habilidades.lua
+Busca.lua
 UI.lua

@@ -104,6 +104,9 @@ local function trocar(texto)
     return texto:sub(1, a - 1) .. en .. texto:sub(b + 1)
 end
 
+-- Para a busca ao contrário (Busca.lua)
+function ns.MapaHabilidades() return pronto and mapa or nil end
+
 -- Usado também pela tooltip no Core.lua: só o texto inteiro, nunca pedaços
 function ns.NomeHabilidade(texto)
     if not pronto or not ligado() or not legivel(texto) then return nil end

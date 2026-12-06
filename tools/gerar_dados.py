@@ -69,7 +69,7 @@ def definir_idioma(locale):
     """Escolhe a lista de palavras genéricas do idioma (usada por valido())."""
     global GENERICOS
     GENERICOS = GENERICOS_POR_IDIOMA.get(IDIOMA_DO_LOCALE.get(locale, ""), set())
-LIXO = ("UNUSED", "DNT", "[", "zz", "TEST", "Test ", "Dev ", "(old)", "OLD ")
+LIXO = ("UNUSED", "DNT", "[", "TEST", "Test ", "Dev ", "(old)", "OLD ")
 
 
 def ler_csv(texto):
@@ -119,7 +119,7 @@ def valido(pt, en):
         return False
     if len(pt) < 4 or not pt[0].isupper():
         return False
-    if any(x in en for x in LIXO) or any(x in pt for x in LIXO):
+    if any(x in en for x in LIXO) or any(x in pt for x in LIXO) or en.startswith("zz") or pt.startswith("zz"):
         return False
     if pt in GENERICOS:
         return False

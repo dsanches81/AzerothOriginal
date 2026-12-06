@@ -68,7 +68,7 @@ def valido(nome):
         return False
     if any(ch.isdigit() for ch in nome):
         return False
-    return not any(x in nome for x in LIXO)
+    return not (any(x in nome for x in LIXO) or nome.startswith("zz"))
 
 
 def main():

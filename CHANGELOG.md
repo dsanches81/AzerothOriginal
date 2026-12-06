@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0
+- **Busca com nomes em inglês:** nas caixas de busca (grimório, talentos, bolsas, banco, leilão, profissões), um nome em inglês, inteiro ou um pedaço que só combine com um nome, é trocado pelo nome do jogo, para a busca encontrar. Vale também para links colados. Só com nomes de itens ou habilidades ligados.
+- Corrigido: nomes com "zz" no meio eram descartados como criaturas de teste (Mebok Mizzyrix, Hazzali, Razzashi, Alzzin...). Cerca de 150 NPCs a mais por idioma no Forever. O módulo do Retail, os lugares e as habilidades também foram gerados de novo com a correção.
+
 ## v1.4.0
 - Nova opção: nomes de **habilidades, talentos e especializações** em inglês (desligada por padrão). Vale para o livro de habilidades, talentos, treinadores e o título das tooltips de habilidade. Só troca quando o texto inteiro é o nome, nunca no meio de frases, e não mexe na barra de conjuração nem no log de combate.
 - Um único arquivo de dados (só os nomes em inglês) serve para todos os idiomas: o nome traduzido vem do próprio jogo. No Forever, os talentos, patentes e habilidades exclusivas vêm dos dados do próprio Forever.

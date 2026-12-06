@@ -48,7 +48,7 @@ ZONAS_QUESTIE = [
         "TheMaelstrom", "Pandaria", "Scenarios")
 ]
 
-LIXO = ("(", "[", "<", "DND", "DNT", "Only GM", "UNUSED", "zz", "TEST", "Test ",
+LIXO = ("(", "[", "<", "DND", "DNT", "Only GM", "UNUSED", "TEST", "Test ",
         "Trigger", "Bunny", "Invisible", "Deprecated", "OLD", "Monster -")
 
 RE_BASE = re.compile(r"^\[(\d+)\] = \{'((?:[^'\\]|\\.)*)'")                 # [id] = {'Name', ...
@@ -135,7 +135,7 @@ def valido(pt, en):
         return False
     if len(pt) < 4 or not pt[0].isupper():
         return False
-    if any(x in pt or x in en for x in LIXO):
+    if any(x in pt or x in en for x in LIXO) or pt.startswith("zz") or en.startswith("zz"):
         return False
     if any(ch.isdigit() for ch in pt + en):
         return False
