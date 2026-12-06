@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.1
+- Interface do Retail atualizada para o 12.1.7 (120107): o addon não aparece mais como desatualizado.
+
 ## v1.5.0
 - **Busca com nomes em inglês:** nas caixas de busca (grimório, talentos, bolsas, banco, leilão, profissões), um nome em inglês, inteiro ou um pedaço que só combine com um nome, é trocado pelo nome do jogo, para a busca encontrar. Vale também para links colados. Só com nomes de itens ou habilidades ligados.
 - Corrigido: nomes com "zz" no meio eram descartados como criaturas de teste (Mebok Mizzyrix, Hazzali, Razzashi, Alzzin...). Cerca de 150 NPCs a mais por idioma no Forever. O módulo do Retail, os lugares e as habilidades também foram gerados de novo com a correção.

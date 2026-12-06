@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: Azeroth Original - Retail Data
 ## Notes: Retail data (items, NPCs, places) for Azeroth Original. Loaded automatically only when needed.
 ## Notes-esES: Datos de Retail (objetos, PNJ, lugares) para Azeroth Original. Se carga automáticamente solo cuando hace falta.

@@ -1,4 +1,4 @@
-## Interface: 120105, 16001
+## Interface: 120107, 16001
 ## Title: Azeroth Original
 ## Notes: Keep WoW (Retail and Forever) in Portuguese or Spanish but show the original English names of places (and optionally NPCs, items, spells and talents) in quests, dialogue, maps and Questie.
 ## Notes-ptBR: Jogue em português (pt-BR) com os nomes originais em inglês (lugares e, opcionalmente, NPCs, itens, habilidades e talentos) nas missões, diálogos, mapas e no Questie.
