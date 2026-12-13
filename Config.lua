@@ -43,6 +43,8 @@ local REGRAS = {
             -- categorias do rastreador do Questie e palavras comuns da lista dele
             "Cenários", "Classe", "Eventos", "Instância", "Masmorras", "Profissões",
             "Torneio", "Oficina", "Docas", "Desembarque", "Algures",
+            -- facções que aparecem o tempo todo no texto: ficam em português
+            "Aliança", "Horda",
         },
     },
     es = {
@@ -64,6 +66,8 @@ local REGRAS = {
             "Subzona", "Estancia", "Desembarco", "Templanza", "Cantera", "Muelles",
             "Puerta", "Refinería", "Taller", "Camposanto", "Gestas", "Instancia",
             "Escenarios",
+            -- facciones que aparecen todo el tiempo en el texto: se quedan en español
+            "Alianza", "Horda",
         },
     },
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.3
+- Lugares exclusivos do Forever (ex.: Sendas do Rio/Riverglades, Bastilha de Ermoforte/Farholde Keep) agora vêm das tabelas do próprio Forever, além das do Retail: cerca de 170 nomes a mais por idioma.
+- Nomes de **facções e reputações** em inglês. Corrige trocas pela metade como "Irmandade do Horse" quando os nomes de NPCs estão ligados. "Aliança"/"Horda" (e "Alianza"/"Horda") continuam no idioma do jogo.
+
 ## v1.5.2
 - Corrigido: "Ermos" (Badlands) e "Amparo" (Hearthglen) ficavam em português, porque estavam na lista de palavras comuns que nunca são trocadas.
 

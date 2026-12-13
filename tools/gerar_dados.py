@@ -20,7 +20,7 @@ Só usa a biblioteca padrão do Python.
 """
 import argparse, collections, csv, io, os, sys, urllib.request
 
-TABELAS = ["AreaTable", "Map", "UiMap"]
+TABELAS = ["AreaTable", "Map", "UiMap", "Faction"]   # Faction: reputações ("Irmandade do Cavalo")
 EXTRA = ""  # ex.: "&build=1.60.1.12345" para puxar de um build específico
 URL = "https://wago.tools/db2/{tabela}/csv?locale={loc}{extra}"
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -29,6 +29,8 @@ IDIOMA_DO_LOCALE = {"ptBR": "pt", "esES": "es", "esMX": "es"}
 # Palavras/frases comuns demais para trocar sozinhas (geram falso positivo).
 # Edite à vontade; para ajustes finos use também Config.lua no jogo.
 GENERICOS_PT = {
+    # facções com nome de palavra comum
+    "Clássico", "Criação", "Guilda", "Outrora",
     "Lar", "Casa", "Porto", "Ponte", "Torre", "Mina", "Vale", "Lago", "Forte",
     "Caverna", "Floresta", "Templo", "Ruínas", "Cemitério", "Estábulo",
     "Estábulos", "Taverna", "Estalagem", "Ferraria", "Banco", "Arena", "Prisão",
@@ -46,6 +48,8 @@ GENERICOS_PT = {
     "Casa de Leilões", "Banco Real", "Taverna", "Arena", "Ateliê",
 }
 GENERICOS_ES = {
+    # facciones con nombre de palabra común
+    "Clásicas", "Fabricación", "Hermandad", "Embalse", "Panal", "Errantes",
     "Hogar", "Casa", "Puerto", "Puente", "Torre", "Mina", "Valle", "Lago", "Fuerte",
     "Cueva", "Caverna", "Bosque", "Templo", "Ruinas", "Cementerio", "Establo",
     "Establos", "Taberna", "Posada", "Herrería", "Banco", "Arena", "Prisión",
@@ -109,6 +113,19 @@ def coluna_id(linhas):
     return list(linhas[0].keys())[0]
 
 
+def so_reputacoes(tabela, linhas):
+    """Faction também guarda grupos internos de criaturas ("Azul", "Demônio",
+    "Gigante"): fica só com as facções que têm reputação (ReputationIndex >= 0)."""
+    if tabela != "Faction" or not linhas or "ReputationIndex" not in linhas[0]:
+        return linhas
+    def rep(l):
+        try:
+            return int(l.get("ReputationIndex") or -1) >= 0
+        except ValueError:
+            return False
+    return [l for l in linhas if rep(l)]
+
+
 def mapear(linhas):
     cid, cnome = coluna_id(linhas), coluna_nome(linhas)
     return {l[cid]: (l[cnome] or "").strip() for l in linhas}
@@ -143,34 +160,48 @@ def main():
     ap.add_argument("--pasta", help="pasta com os CSVs baixados à mão")
     ap.add_argument("--locale", default="ptBR", help="idioma do jogo: ptBR, esES, esMX (padrão ptBR)")
     ap.add_argument("--saida", help="arquivo de saída (padrão: Data_<locale>.lua na raiz do addon)")
-    ap.add_argument("--build", help="build do wago.tools (ex.: o build do Forever)")
+    ap.add_argument("--build", help="build do wago.tools (padrão: o mais recente do Retail)")
+    ap.add_argument("--forever", help="junta também as tabelas do Forever: build (1.60.x.xxxxx) ou 'auto' "
+                                      "(áreas exclusivas do Forever, como as de Riverglades)")
     args = ap.parse_args()
     loc = args.locale
     definir_idioma(loc)
     saida = args.saida or os.path.join(RAIZ, f"Data_{loc}.lua")
     global EXTRA
-    if args.build:
-        EXTRA = "&build=" + args.build
+    builds = [args.build]
+    if args.forever:
+        bf = args.forever
+        if bf == "auto":
+            import gerar_habilidades
+            bf = gerar_habilidades.achar_classic()
+        if bf:
+            builds.append(bf)
 
     votos = collections.defaultdict(collections.Counter)
     nomes_iguais = set()   # nomes idênticos nos dois idiomas ("Loch Modan"): protegidos contra trocas parciais
-    for t in TABELAS:
-        try:
-            en = mapear(carregar(t, "enUS", args.pasta))
-            pt = mapear(carregar(t, loc, args.pasta))
-        except Exception as e:
-            print(f"  aviso: pulei {t}: {e}")
-            continue
-        iguais = sum(1 for k in pt if k in en and pt[k] == en[k])
-        if pt and iguais / len(pt) > 0.9:
-            sys.exit(f"{t}: {loc} e enUS vieram quase idênticos; o idioma não foi aplicado no download.")
-        for k, nome_pt in pt.items():
-            nome_en = en.get(k)
-            if nome_pt and nome_pt == nome_en and len(nome_pt) >= 4 and " " in nome_pt \
-                    and not any(ch.isdigit() for ch in nome_pt) and not any(x in nome_pt for x in LIXO):
-                nomes_iguais.add(nome_pt)
-            if valido(nome_pt, nome_en):
-                votos[nome_pt][nome_en] += 1
+    for ib, b in enumerate(builds):
+      # empate entre Retail e Forever: vence o Retail (primeiro build), como antes
+      peso = 1.0 if ib == 0 else 0.999
+      EXTRA = "&build=" + b if b else ""
+      print(f"  build: {b or 'mais recente'}")
+      for t in TABELAS:
+          try:
+              en = mapear(so_reputacoes(t, carregar(t, "enUS", args.pasta)))
+              pt = mapear(so_reputacoes(t, carregar(t, loc, args.pasta)))
+          except Exception as e:
+              print(f"  aviso: pulei {t}: {e}")
+              continue
+          iguais = sum(1 for k in pt if k in en and pt[k] == en[k])
+          if pt and iguais / len(pt) > 0.9:
+              sys.exit(f"{t}: {loc} e enUS vieram quase idênticos; o idioma não foi aplicado no download.")
+          for k, nome_pt in pt.items():
+              nome_en = en.get(k)
+              if nome_pt and nome_pt == nome_en and len(nome_pt) >= 4 and " " in nome_pt \
+                      and not any(ch.isdigit() for ch in nome_pt) and not any(x in nome_pt for x in LIXO):
+                  nomes_iguais.add(nome_pt)
+              if valido(nome_pt, nome_en):
+                  # facção perde empate para lugar ("Guilnéas": Gilneas City, não a facção Gilneas)
+                  votos[nome_pt][nome_en] += peso * (0.5 if t == "Faction" else 1.0)
 
     final, conflitos = {}, []
     for nome_pt, c in votos.items():
