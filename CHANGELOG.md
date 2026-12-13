@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.2
+- Corrigido: "Ermos" (Badlands) e "Amparo" (Hearthglen) ficavam em português, porque estavam na lista de palavras comuns que nunca são trocadas.
+
 ## v1.5.1
 - Interface do Retail atualizada para o 12.1.7 (120107): o addon não aparece mais como desatualizado.
 

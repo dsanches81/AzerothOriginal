@@ -29,9 +29,9 @@ local REGRAS = {
         artigos = { "O", "A", "Os", "As" },
         preps = "o a os as no na nos nas do da dos das ao aos pelo pela pelos pelas num numa à às",
         ignorar = {
-            "Abrigo", "Alvorada", "Amparo", "Anoitecer", "Bazar", "Bastião", "Cascatas",
+            "Abrigo", "Alvorada", "Anoitecer", "Bazar", "Bastião", "Cascatas",
             "Catacumbas", "Cocheiras", "Coliseu", "Colmeia", "Confins", "Continente",
-            "Desalento", "Despensa", "Elevador", "Ermos", "Estaleiro", "Estufa",
+            "Desalento", "Despensa", "Elevador", "Estaleiro", "Estufa",
             "Eternidade", "Familiares", "Fogueira", "Fosso", "Furnas", "Fórum",
             "Guarnição", "Ilhas", "Imersões", "Incubadora", "Inferno", "Junção",
             "Labirinto", "Malogro", "Minas", "Mirante", "Mortífero", "Naufrágio",
