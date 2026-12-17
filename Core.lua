@@ -8,7 +8,7 @@ local ADDON, ns = ...
 local byte, sub, find = string.byte, string.sub, string.find
 local index = {}
 local indexCaixaAlta = {}   -- "VILA D'OURO" -> "GOLDSHIRE" (rótulos do mapa em maiúsculas)
-local total, totalLugares, totalNpcs, totalItens = 0, 0, 0, 0
+local total, totalLugares, totalNpcs, totalItens, totalMissoes = 0, 0, 0, 0, 0
 
 local function isLetter(b)
     -- letras ASCII ou qualquer byte de caractere UTF-8 (acentos)
@@ -102,6 +102,7 @@ local function buildIndex()
     marcar(ns.data); marcar(ns.zonasQuestie); marcar(ns.extra)
     if AzerothOriginalDB and AzerothOriginalDB.npcs then marcar(ns.npcs); marcar(RD0 and RD0.npcs) end
     if AzerothOriginalDB and AzerothOriginalDB.itens then marcar(ns.itens); marcar(RD0 and RD0.itens) end
+    if AzerothOriginalDB and AzerothOriginalDB.titulos then marcar(ns.missoes) end
     local merged = {}
     for pt, en in pairs(ns.data or {}) do merged[pt] = en end
     -- nomes do Questie são mais precisos para os cabeçalhos dele
@@ -148,6 +149,8 @@ local function buildIndex()
               + incluir(db.npcs, ns.npcs, ns.npcsIguais)
     totalItens = incluir(db.itens, RD and RD.itens, RD and RD.itensIguais)
                + incluir(db.itens, ns.itens, ns.itensIguais)
+    -- títulos de missões (opcional, dados do Questie: Forever e missões antigas no Retail)
+    totalMissoes = incluir(db.titulos, ns.missoes)
     local vistos = {}
     for _, en in pairs(extras) do
         if not vistos[en] and not extras[en] then vistos[en] = true; addIdentidade(en, merged) end
@@ -722,6 +725,7 @@ ev:SetScript("OnEvent", function(_, event, arg1)
             AzerothOriginalDB.areas = AzerothOriginalDB.areas or {}
             if AzerothOriginalDB.npcs == nil then AzerothOriginalDB.npcs = false end
             if AzerothOriginalDB.itens == nil then AzerothOriginalDB.itens = false end
+            if AzerothOriginalDB.titulos == nil then AzerothOriginalDB.titulos = false end
             buildIndex()
         elseif arg1 == "Blizzard_TalkingHeadUI" then
             hookTalkingHead()
@@ -765,6 +769,7 @@ ns.Status = function()
         lugares = totalLugares,
         npcs = AzerothOriginalDB.npcs and totalNpcs or 0,
         itens = AzerothOriginalDB.itens and totalItens or 0,
+        missoes = AzerothOriginalDB.titulos and totalMissoes or 0,
         questieCarregado = questieCarregado() and true or false,
         questieOk = questieOk,
         linhasQuestie = linhasQuestie,
@@ -890,6 +895,14 @@ SlashCmdList.AZEROTHORIGINAL = function(msg)
         local st = ns.HabStatus and ns.HabStatus() or { total = 0 }
         print(tag .. format(ns.L.MSG_HABILIDADES, AzerothOriginalDB.habilidades
             and format(ns.L.MSG_LIGADOS_N, st.total) or ns.L.MSG_DESLIGADOS))
+    elseif cmd == "missoes" or cmd == "quests" or cmd == "misiones" then
+        local arg = rest:lower()
+        if arg == "on" then AzerothOriginalDB.titulos = true
+        elseif arg == "off" then AzerothOriginalDB.titulos = false
+        else AzerothOriginalDB.titulos = not AzerothOriginalDB.titulos end
+        buildIndex()
+        print(tag .. format(ns.L.MSG_MISSOES, AzerothOriginalDB.titulos and format(ns.L.MSG_LIGADOS_N, totalMissoes) or ns.L.MSG_DESLIGADOS))
+        agendar()
     elseif cmd == "add" then
         local f = quadroSobMouse()
         if not f then

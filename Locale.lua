@@ -13,6 +13,10 @@ ns.SUPORTADO = ns.IDIOMA ~= nil
 local T = {}
 
 T.pt = {
+    MISSOES = "Trocar também os nomes de missões",
+    MISSOES_DICA = "\"Um barco para a Angra do Butim\" vira \"Passage to Booty Bay\". Útil para pesquisar guias em inglês. Vale para o registro de missões, rastreador e chat. No Retail, só missões antigas (do Forever) são reconhecidas.",
+    MISSOES_N = "Nomes de missões",
+    MSG_MISSOES = "nomes de missões %s. Reabra as janelas ou use /reload para ver em tudo.",
     HABILIDADES = "Trocar também os nomes de habilidades e talentos",
     HABILIDADES_DICA = "\"Bola de Fogo\" vira \"Fireball\". Vale para o livro de habilidades, talentos, especializações, treinadores e tooltips de habilidades. Não mexe no texto de missões, na barra de conjuração nem no log de combate.",
     HABILIDADES_N = "Nomes de habilidades",
@@ -60,6 +64,10 @@ T.pt = {
 }
 
 T.es = {
+    MISSOES = "Cambiar también los nombres de misiones",
+    MISSOES_DICA = "Las misiones pasan a su nombre original en inglés. Útil para buscar guías en inglés. Vale para el registro de misiones, el rastreador y el chat. En Retail, solo se reconocen las misiones antiguas (de Forever).",
+    MISSOES_N = "Nombres de misiones",
+    MSG_MISSOES = "nombres de misiones %s. Vuelve a abrir las ventanas o usa /reload para verlo en todo.",
     HABILIDADES = "Cambiar también los nombres de hechizos y talentos",
     HABILIDADES_DICA = "\"Bola de Fuego\" pasa a \"Fireball\". Vale para el libro de hechizos, talentos, especializaciones, instructores y tooltips de hechizos. No cambia el texto de misiones, la barra de lanzamiento ni el registro de combate.",
     HABILIDADES_N = "Nombres de hechizos",
@@ -108,6 +116,10 @@ T.es = {
 
 -- Idiomas sem tradução da interface usam inglês
 T.en = {
+    MISSOES = "Also replace quest names",
+    MISSOES_DICA = "Quests are shown with their original English name. Handy for searching English guides. On Retail, only old (Forever) quests are recognized.",
+    MISSOES_N = "Quest names",
+    MSG_MISSOES = "quest names %s. Reopen windows or /reload to see it everywhere.",
     HABILIDADES = "Also replace spell and talent names",
     HABILIDADES_DICA = "Spells, talents and specializations are shown with their original English name in the spellbook, talents, trainers and spell tooltips. Quest text, cast bars and the combat log are left alone.",
     HABILIDADES_N = "Spell names",

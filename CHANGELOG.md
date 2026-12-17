@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.0
+- Nova opção: nomes de **missões** em inglês (desligada por padrão). "Um barco para a Angra do Butim" vira "Passage to Booty Bay", "PROCURA-SE: Barão Vardus" vira "WANTED: Baron Vardus". Vale para o registro de missões, o rastreador e o chat. Cerca de 4.100 missões por idioma, do Questie: todas no Forever; no Retail, só as antigas.
+- Novo comando `/azo missoes on|off`.
+- Dados de NPCs e itens do Questie atualizados.
+
 ## v1.5.3
 - Lugares exclusivos do Forever (ex.: Sendas do Rio/Riverglades, Bastilha de Ermoforte/Farholde Keep) agora vêm das tabelas do próprio Forever, além das do Retail: cerca de 170 nomes a mais por idioma.
 - Nomes de **facções e reputações** em inglês. Corrige trocas pela metade como "Irmandade do Horse" quando os nomes de NPCs estão ligados. "Aliança"/"Horda" (e "Alianza"/"Horda") continuam no idioma do jogo.

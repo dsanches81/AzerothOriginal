@@ -20,6 +20,7 @@ Made for veterans who played before the localization existed and still think of 
 - Questie tracker (Forever) and other addons' text (e.g. EllesmereUI) via the comprehensive mode
 - **Optional:** NPC names and item names in English, handy for searching international sites like Wowhead
 - **Optional:** spell, talent and specialization names in English, in the spellbook, talents, trainers and spell tooltips
+- **Optional:** quest names in English (all quests on Forever; only classic quests on Retail)
 
 Player chat is never changed. The addon detects your game language and loads only that language's data.
 
@@ -72,6 +73,7 @@ Feito para quem joga desde antes da tradução e se acostumou com *Stormwind*, *
 - **Nomes de NPCs** (opcional): "Magistrado Salomão" → "Magistrate Solomon"
 - **Nomes de itens** (opcional): "Escamas Cristalizadas" → "Crystalized Scales". Útil para pesquisar em sites internacionais como o Wowhead
 - **Nomes de habilidades e talentos** (opcional): "Bola de Fogo" → "Fireball", no livro de habilidades, talentos, treinadores e tooltips de habilidade
+- **Nomes de missões** (opcional): "Um barco para a Angra do Butim" → "Passage to Booty Bay". Todas no Forever; no Retail, só as antigas
 
 O chat de jogadores nunca é alterado.
 
@@ -104,6 +106,7 @@ Digite `/azo` para abrir a janela de opções (também em **Opções → AddOns 
 | `/azo npcs on` / `/azo npcs off` | Liga / desliga os nomes de NPCs (desligado por padrão) |
 | `/azo itens on` / `/azo itens off` | Liga / desliga os nomes de itens (desligado por padrão) |
 | `/azo habilidades on` / `/azo habilidades off` | Liga / desliga os nomes de habilidades e talentos (desligado por padrão) |
+| `/azo missoes on` / `/azo missoes off` | Liga / desliga os nomes de missões (desligado por padrão) |
 | `/azo teste <texto>` | Mostra como um texto ficaria |
 | `/azo mapa` | Com o mapa aberto, lista os textos do mapa (diagnóstico) |
 | `/azo add` | Com o mouse sobre um texto que não foi trocado, passa a revisar aquele quadro (útil para outros addons) |

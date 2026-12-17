@@ -2,7 +2,7 @@
 local ADDON, ns = ...
 
 local L = ns.L
-local LARGURA, ALTURA = 460, 700
+local LARGURA, ALTURA = 460, 742
 local janela
 
 local function criarFrame()
@@ -92,6 +92,10 @@ local function construir()
         function(v) db.itens = v; ns.Reaplicar(); f:Atualizar() end)
     linha(f.cbItens)
 
+    f.cbMissoes = caixa(f, L.MISSOES, L.MISSOES_DICA,
+        function(v) db.titulos = v; ns.Reaplicar(); f:Atualizar() end)
+    linha(f.cbMissoes)
+
     f.cbHab = caixa(f, L.HABILIDADES, L.HABILIDADES_DICA,
         function(v) db.habilidades = v; if v and ns.AtivarHabilidades then ns.AtivarHabilidades() end; f:Atualizar() end)
     linha(f.cbHab, 0, 36)
@@ -133,7 +137,7 @@ local function construir()
     linha(cabS, 4, 20)
     f.status = texto(f, "GameFontHighlightSmall")
     f.status:SetWidth(LARGURA - 44)
-    linha(f.status, 6, 102)
+    linha(f.status, 6, 116)
     f.erros = texto(f, "GameFontRedSmall")
     f.erros:SetWidth(LARGURA - 44)
     f.erros:SetPoint("TOPLEFT", f.status, "BOTTOMLEFT", 0, -4)
@@ -165,6 +169,7 @@ local function construir()
         self.cbNpcs:SetChecked(db.npcs)
         self.cbItens:SetChecked(db.itens)
         self.cbHab:SetChecked(db.habilidades)
+        self.cbMissoes:SetChecked(db.titulos)
         for _, cb in ipairs(self.cbAreas) do
             cb:SetChecked(db.areas[cb.chave] ~= false)
             cb:SetEnabled(db.enabled and true or false)
@@ -182,6 +187,7 @@ local function construir()
             "\n" .. L.LUGARES_N .. ": " .. st.lugares ..
             "\n" .. L.NPCS_N .. ": " .. (db.npcs and st.npcs or off) ..
             "\n" .. L.ITENS_N .. ": " .. (db.itens and st.itens or off) ..
+            "\n" .. L.MISSOES_N .. ": " .. (db.titulos and st.missoes or off) ..
             "\n" .. L.HABILIDADES_N .. ": " .. (db.habilidades and (hab.pronto and hab.total or "...") or off) ..
             "\n" .. L.QUESTIE .. ": " .. q ..
             "\n" .. L.MODO_ABR .. ": " .. (st.global and ("|cff33ff33" .. format(L.ATIVO, st.globalTrocas) .. "|r") or ("|cffff3333" .. L.INATIVO .. "|r")) ..

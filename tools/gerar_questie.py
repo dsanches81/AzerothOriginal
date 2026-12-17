@@ -32,6 +32,15 @@ NPCS_EN = [
 ]
 def npcs_loc(loc):
     return [f"l10n/Forever/lookupNpcs/{loc}.lua", f"l10n/Forever/traces/lookupNpcs/{loc}.lua"]
+MISSOES_EN = [
+    "data/Forever/foreverQuestDB.lua",
+    "src/corrections/Forever/legacy/classicQuestFixes.lua",
+    "src/corrections/Forever/generated/foreverBaseQuest.lua",
+    "src/corrections/Forever/traces/foreverQuestTraces.lua",
+    "src/corrections/Forever/foreverQuestFixes.lua",
+]
+def missoes_loc(loc):
+    return [f"l10n/Forever/lookupQuests/{loc}.lua", f"l10n/Forever/traces/lookupQuests/{loc}.lua"]
 ITENS_EN = [
     "data/Forever/foreverItemDB.lua",
     "src/corrections/Forever/legacy/classicItemFixes.lua",
@@ -51,9 +60,9 @@ ZONAS_QUESTIE = [
 LIXO = ("(", "[", "<", "DND", "DNT", "Only GM", "UNUSED", "TEST", "Test ",
         "Trigger", "Bunny", "Invisible", "Deprecated", "OLD", "Monster -")
 
-RE_BASE = re.compile(r"^\[(\d+)\] = \{'((?:[^'\\]|\\.)*)'")                 # [id] = {'Name', ...
+RE_BASE = re.compile(r"^\[(\d+)\] = \{(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")")                 # [id] = {'Name', ...
 RE_BLOCO = re.compile(r"^\s*\[(\d+)\] = \{")                                 # início de bloco de correção
-RE_NOME = re.compile(r"\[(?:npcKeys|itemKeys)\.name\] = \"((?:[^\"\\]|\\.)*)\"")
+RE_NOME = re.compile(r"\[(?:npcKeys|itemKeys|questKeys)\.name\] = \"((?:[^\"\\]|\\.)*)\"")
 RE_PT = re.compile(r"^\[(\d+)\] = \{?\"((?:[^\"\\]|\\.)*)\"")               # [id] = {"Nome"... ou [id] = "Nome"
 RE_CHAVE = re.compile(r'^\s*\["((?:[^"\\]|\\.)+)"\] = \{\s*$')
 def re_loc(loc):
@@ -89,7 +98,7 @@ def nomes_ingles(pasta, arquivos):
             for linha in texto.splitlines():
                 m = RE_BASE.match(linha)
                 if m:
-                    nomes[int(m.group(1))] = unescape(m.group(2))
+                    nomes[int(m.group(1))] = unescape(m.group(2) if m.group(2) is not None else m.group(3))
         else:
             atual = None
             for linha in texto.splitlines():
@@ -197,6 +206,9 @@ def main():
     zonas = zonas_questie(args.questie, loc)
     npcs, npcsIguais, ambN = cruzar(nomes_ingles(args.questiedb, NPCS_EN), nomes_pt(args.questiedb, npcs_loc(loc)), "NPCs")
     itens, itensIguais, ambI = cruzar(nomes_ingles(args.questiedb, ITENS_EN), nomes_pt(args.questiedb, itens_loc(loc)), "itens")
+    missoes, _, ambQ = cruzar(nomes_ingles(args.questiedb, MISSOES_EN), nomes_pt(args.questiedb, missoes_loc(loc)), "missões")
+    # título de uma palavra só ("Recompensa") é comum demais para trocar no meio do texto
+    missoes = {pt: en for pt, en in missoes.items() if " " in pt}
 
     with open(saida, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"-- ARQUIVO GERADO por tools/gerar_questie.py ({loc}) a partir do Questie/QuestieDB. Não edite; use Config.lua.\n")
@@ -206,9 +218,10 @@ def main():
         escrever_lista(f, "npcsIguais", npcsIguais)
         escrever_mapa(f, "itens", itens)
         escrever_lista(f, "itensIguais", itensIguais)
+        escrever_mapa(f, "missoes", missoes)
 
-    print(f"OK ({loc}): {len(zonas)} zonas do Questie, {len(npcs)} NPCs e {len(itens)} itens gravados em "
-          f"{os.path.normpath(saida)} ({ambN + ambI} nomes com mais de um original; escolhido o primeiro)")
+    print(f"OK ({loc}): {len(zonas)} zonas do Questie, {len(npcs)} NPCs e {len(itens)} itens e {len(missoes)} missões gravados em "
+          f"{os.path.normpath(saida)} ({ambN + ambI + ambQ} nomes com mais de um original; escolhido o primeiro)")
 
 
 if __name__ == "__main__":
